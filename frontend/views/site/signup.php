@@ -9,116 +9,99 @@ declare(strict_types=1);
 use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
 
-$this->title = 'Create a new account';
+$this->title = 'Criar conta no Psilingo';
 $this->params['breadcrumbs'][] = $this->title;
-$this->params['meta_description'] = 'Create a new account to start building with Yii2.';
-$this->params['meta_keywords'] = 'yii, yii2, signup, register, create account';
+$this->params['meta_description'] = 'Cria uma conta Psilingo e começa a aprender línguas de forma interativa.';
+$this->params['meta_keywords'] = 'psilingo, registo, criar conta, aprender línguas';
 $htmlIcon = <<<HTML
 {label}<div class="input-group"><span class="input-group-text" aria-hidden="true">%s</span>{input}</div>{error}{hint}
 HTML;
 $labelOptions = ['class' => 'form-label fw-semibold small'];
 ?>
-<div class="site-signup d-flex align-items-center justify-content-center py-5">
-    <div class="card border-0 overflow-hidden login-split-card">
+<div class="site-signup ps-auth-page d-flex align-items-center justify-content-center py-5">
+    <div class="ps-auth-card ps-auth-card-signup">
         <div class="row g-0">
-
-            <!-- Brand panel -->
-            <div class="col-md-5 d-none d-md-flex login-brand-panel text-white">
-                <div class="d-flex flex-column justify-content-between p-4 p-lg-5 w-100">
-                    <div>
-                        <?= Html::img(
-                            Yii::getAlias('@web/images/yii3_full_white_for_dark.svg'),
-                            [
-                                'alt' => 'Yii Framework',
-                                'class' => 'mb-4',
-                                'height' => 40,
-                            ],
-                        ) ?>
+            <div class="col-lg-5 d-none d-lg-flex ps-auth-aside ps-auth-aside-signup">
+                <div class="ps-auth-aside-content">
+                    <a class="ps-auth-logo" href="<?= Yii::$app->homeUrl ?>" aria-label="Voltar ao início">
+                        <?= Html::img('@web/images/logo.png', [
+                            'alt' => 'Psilingo',
+                            'width' => 42,
+                            'height' => 42,
+                            'style' => 'width:42px;height:42px;max-width:42px;max-height:42px;object-fit:contain;',
+                        ]) ?>
+                        <span>Psilingo</span>
+                    </a>
+                    <div class="ps-auth-illustration" aria-hidden="true">
+                        <?= Html::img('@web/images/logo.png', [
+                            'alt' => '',
+                            'width' => 230,
+                            'height' => 230,
+                            'style' => 'width:230px;height:230px;max-width:100%;object-fit:contain;',
+                        ]) ?>
                     </div>
                     <div>
-                        <h2 class="fw-bold mb-3 login-brand-title">
-                            Create Your<br>Account
-                        </h2>
-                        <p class="opacity-75 mb-0 login-brand-text">
-                            Join us and start building amazing applications with Yii2.
-                        </p>
+                        <span class="ps-auth-kicker">O primeiro passo</span>
+                        <h2>Aprende línguas.<br><span>Abre caminhos.</span></h2>
+                        <p>Cria o teu espaço e evolui com conteúdos pensados para o teu futuro académico e profissional.</p>
                     </div>
+                    <div class="ps-auth-progress" aria-label="Começa a tua jornada"><span></span><span></span><span></span></div>
                 </div>
             </div>
 
-            <!-- Form panel -->
-            <div class="col-md-7">
-                <div class="p-4 p-lg-5">
-                    <div class="text-center mb-4">
-                        <div class="d-md-none mb-3">
-                            <?= Html::img(
-                                Yii::getAlias('@web/images/yii3_full_black_for_light.svg'),
-                                [
-                                    'alt' => 'Yii Framework',
-                                    'class' => 'login-mobile-logo',
-                                    'height' => 36,
-                                ],
-                            ) ?>
-                        </div>
-                        <h1 class="h3 fw-bold mb-1"><?= Html::encode($this->title) ?></h1>
-                        <p class="text-body-secondary small">Fill out the fields below to get started</p>
+            <div class="col-lg-7">
+                <div class="ps-auth-form-panel">
+                    <div class="d-lg-none ps-auth-mobile-brand">
+                        <?= Html::img('@web/images/logo.png', ['alt' => 'Psilingo']) ?>
+                        <span>Psilingo</span>
+                    </div>
+                    <div class="ps-auth-heading">
+                        <span class="ps-auth-kicker">Começa hoje</span>
+                        <h1><?= Html::encode($this->title) ?></h1>
+                        <p>Preenche os teus dados e dá o primeiro passo na tua jornada.</p>
                     </div>
 
                     <?php $form = ActiveForm::begin(['id' => 'form-signup']); ?>
+                    <?= $form->field($model, 'username', [
+                        'options' => ['class' => 'mb-3'],
+                        'template' => sprintf($htmlIcon, '&#128100;'),
+                        'inputOptions' => [
+                            'autofocus' => true,
+                            'class' => 'form-control',
+                            'placeholder' => 'escolhe um nome de utilizador',
+                        ],
+                    ])->textInput()->label('Nome de utilizador', $labelOptions) ?>
 
-                    <div class="mb-3">
-                        <?= $form->field($model, 'username', [
-                            'options' => ['class' => 'mb-0'],
-                            'template' => sprintf($htmlIcon, '&#128100;'),
-                            'inputOptions' => [
-                                'autofocus' => true,
-                                'class' => 'form-control',
-                                'placeholder' => 'username',
-                            ],
-                        ])->textInput()->label('Your Username', $labelOptions) ?>
-                    </div>
+                    <?= $form->field($model, 'email', [
+                        'options' => ['class' => 'mb-3'],
+                        'template' => sprintf($htmlIcon, '&#9993;'),
+                        'inputOptions' => [
+                            'class' => 'form-control',
+                            'placeholder' => 'o teu email',
+                        ],
+                    ])->textInput()->label('Email', $labelOptions) ?>
 
-                    <div class="mb-3">
-                        <?= $form->field($model, 'email', [
-                            'options' => ['class' => 'mb-0'],
-                            'template' => sprintf($htmlIcon, '&#9993;'),
-                            'inputOptions' => [
-                                'class' => 'form-control',
-                                'placeholder' => 'email@example.com',
-                            ],
-                        ])->textInput()->label('Your Email', $labelOptions) ?>
-                    </div>
-
-                    <div class="mb-4">
-                        <?= $form->field($model, 'password', [
-                            'options' => ['class' => 'mb-0'],
-                            'template' => sprintf($htmlIcon, '&#128274;'),
-                            'inputOptions' => [
-                                'class' => 'form-control',
-                                'placeholder' => 'Password',
-                            ],
-                        ])->passwordInput()->label('Your Password', $labelOptions) ?>
-                    </div>
+                    <?= $form->field($model, 'password', [
+                        'options' => ['class' => 'mb-4'],
+                        'template' => sprintf($htmlIcon, '&#128274;'),
+                        'inputOptions' => [
+                            'class' => 'form-control',
+                            'placeholder' => 'cria uma palavra-passe',
+                        ],
+                    ])->passwordInput()->label('Palavra-passe', $labelOptions) ?>
 
                     <div class="d-grid">
-                        <?= Html::submitButton(
-                            'Signup',
-                            [
-                                'class' => 'btn login-btn btn-lg rounded-3 text-white',
-                                'name' => 'signup-button',
-                            ],
-                        ) ?>
+                        <?= Html::submitButton('Criar a minha conta', [
+                            'class' => 'btn ps-auth-submit btn-lg',
+                            'name' => 'signup-button',
+                        ]) ?>
                     </div>
-
                     <?php ActiveForm::end(); ?>
 
-                    <div class="text-body-secondary text-center mt-3 small">
-                        Already have an account? <?= Html::a('Login', ['site/login']) ?>
-                    </div>
-
+                    <p class="ps-auth-switch">Já tens uma conta? <?= Html::a('Entra aqui', ['site/login']) ?></p>
+                    <div class="ps-auth-note">Ao criar uma conta, receberás um email para confirmar o teu endereço.</div>
                 </div>
             </div>
-
         </div>
     </div>
 </div>
