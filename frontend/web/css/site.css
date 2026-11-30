@@ -439,7 +439,7 @@ body {
     color: var(--ps-text);
     background-color: var(--ps-bg-0);
     background-image:
-        radial-gradient(900px 500px at 15% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
+        radial-gradient(900px 500px at 15% -10%, rgba(0, 0, 0, 0.18), transparent 60%),
         radial-gradient(700px 450px at 90% 0%, rgba(168, 85, 247, 0.14), transparent 60%),
         linear-gradient(180deg, var(--ps-bg-0) 0%, var(--ps-bg-1) 100%);
     background-attachment: fixed;
@@ -545,7 +545,7 @@ body {
 }
 .psilingo-home .ps-btn-primary:focus-visible,
 .psilingo-home .ps-btn-outline:focus-visible {
-    outline: 2px solid #a5b4fc;
+    outline: 2px solid #000000;
     outline-offset: 3px;
 }
 
@@ -636,7 +636,7 @@ html { scroll-behavior: smooth; }
 
 /* ---------- Página Sobre ---------- */
 .psilingo-home .ps-mission {
-    max-width: 52rem;
+    max-width: 80rem;
     padding: 2.5rem;
 }
 .psilingo-home .ps-mission:hover {
