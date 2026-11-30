@@ -709,3 +709,226 @@ html { scroll-behavior: smooth; }
     width: 100%;
     height: 100%;
 }
+
+/* ---------- Autenticação PsiLingo ---------- */
+.ps-auth-page {
+    position: relative;
+    min-height: 680px;
+    isolation: isolate;
+}
+
+.ps-auth-page::before,
+.ps-auth-page::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 50%;
+    filter: blur(8px);
+}
+
+.ps-auth-page::before {
+    width: 280px;
+    height: 280px;
+    top: 5%;
+    left: 4%;
+    background: rgba(99, 102, 241, .16);
+}
+
+.ps-auth-page::after {
+    width: 340px;
+    height: 340px;
+    right: 3%;
+    bottom: 0;
+    background: rgba(168, 85, 247, .14);
+}
+
+.ps-auth-card {
+    width: 100%;
+    max-width: 920px;
+    overflow: hidden;
+    border: 1px solid var(--ps-border);
+    border-radius: 1.5rem;
+    background: rgba(17, 24, 39, .78);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .32), 0 0 0 1px rgba(255, 255, 255, .02);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+}
+
+.ps-auth-card-signup { max-width: 940px; }
+
+.ps-auth-aside {
+    position: relative;
+    z-index: 0;
+    min-height: 610px;
+    overflow: hidden;
+    color: #fff;
+}
+
+.ps-auth-aside::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 10% 90%, rgba(52, 211, 153, .28), transparent 35%),
+        radial-gradient(circle at 90% 10%, rgba(192, 132, 252, .32), transparent 42%),
+        linear-gradient(145deg, #3730a3 0%, #6366f1 45%, #8b5cf6 100%);
+}
+
+.ps-auth-aside-signup::before {
+    background: radial-gradient(circle at 15% 85%, rgba(52, 211, 153, .32), transparent 35%),
+        radial-gradient(circle at 90% 10%, rgba(129, 140, 248, .35), transparent 42%),
+        linear-gradient(145deg, #312e81 0%, #7c3aed 52%, #a855f7 100%);
+}
+
+.ps-auth-aside-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.75rem;
+}
+
+.ps-auth-illustration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 230px;
+    margin: 1.25rem 0;
+}
+
+.ps-auth-illustration img {
+    display: block;
+    width: 230px !important;
+    height: 230px !important;
+    max-width: 100% !important;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .24));
+}
+
+.ps-auth-logo,
+.ps-auth-mobile-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .65rem;
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    text-decoration: none;
+}
+
+.ps-auth-logo img,
+.ps-auth-mobile-brand img {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: .8rem;
+    background: #fff;
+    object-fit: contain;
+    padding: .18rem;
+}
+
+.site-login .ps-auth-logo img,
+.site-login .ps-auth-mobile-brand img {
+    width: 42px !important;
+    height: 42px !important;
+    max-width: 42px !important;
+    max-height: 42px !important;
+}
+
+.ps-auth-aside h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 3vw, 2.7rem);
+    font-weight: 800;
+    letter-spacing: -.045em;
+    line-height: 1.08;
+}
+
+.ps-auth-aside h2 span { color: #c7d2fe; }
+.ps-auth-aside p { max-width: 20rem; margin: 0; color: rgba(255, 255, 255, .78); line-height: 1.65; }
+
+.ps-auth-kicker {
+    display: inline-block;
+    margin-bottom: .85rem;
+    color: #a5b4fc;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+}
+
+.ps-auth-aside .ps-auth-kicker { color: #c7d2fe; }
+
+.ps-auth-dots,
+.ps-auth-progress { display: flex; gap: .45rem; }
+.ps-auth-dots i,
+.ps-auth-progress span { display: block; width: 2rem; height: .3rem; border-radius: 99px; background: rgba(255, 255, 255, .28); }
+.ps-auth-dots i:first-child,
+.ps-auth-progress span:first-child { background: #fff; }
+
+.ps-auth-form-panel {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    padding: 3.25rem 3.5rem;
+    background: rgba(17, 24, 39, .94);
+}
+
+/* O formulário de login deve ficar totalmente opaco sobre o painel visual. */
+.site-login .ps-auth-form-panel {
+    background: #111827;
+}
+
+.site-login .ps-auth-form-panel .input-group {
+    background: #111827;
+}
+
+.site-login .ps-auth-form-panel .form-control {
+    background: #111827;
+}
+.ps-auth-heading { margin-bottom: 2rem; }
+.ps-auth-heading h1 { margin: 0 0 .55rem; color: #fff; font-size: clamp(1.8rem, 4vw, 2.3rem); font-weight: 800; letter-spacing: -.045em; }
+.ps-auth-heading p { margin: 0; color: var(--ps-text-soft); line-height: 1.55; }
+.ps-auth-form-panel .form-label { color: #e2e8f0; }
+.ps-auth-form-panel .input-group { border-color: rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .035); }
+.ps-auth-form-panel .input-group .input-group-text { color: #a5b4fc; background: transparent; }
+.ps-auth-form-panel .form-control { color: #fff; background: transparent; }
+.ps-auth-form-panel .form-control::placeholder { color: #64748b; }
+.ps-auth-form-panel .form-control:focus { color: #fff; }
+.ps-auth-form-panel .form-check-label { color: var(--ps-text-soft); font-size: .85rem; }
+.ps-auth-form-panel .form-check-input { background-color: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .22); }
+.ps-auth-form-panel .form-check-input:checked { border-color: var(--ps-accent-1); background-color: var(--ps-accent-1); }
+.ps-auth-options { color: var(--ps-text-soft); }
+.ps-auth-options .form-group { margin: 0; }
+.ps-auth-options a,
+.ps-auth-switch a,
+.ps-auth-help a { color: #a5b4fc; font-weight: 600; text-decoration: none; }
+.ps-auth-options a:hover,
+.ps-auth-switch a:hover,
+.ps-auth-help a:hover { color: #c4b5fd; text-decoration: underline; }
+.ps-auth-submit { border: 0; border-radius: .8rem; color: #fff; font-weight: 700; background: linear-gradient(135deg, var(--ps-accent-1), var(--ps-accent-2)); box-shadow: 0 10px 26px rgba(99, 102, 241, .3); transition: transform .2s ease, filter .2s ease, box-shadow .2s ease; }
+.ps-auth-submit:hover { color: #fff; filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 14px 32px rgba(99, 102, 241, .42); }
+.ps-auth-submit:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
+.ps-auth-switch { margin: 1.5rem 0 .65rem; color: var(--ps-text-soft); text-align: center; font-size: .92rem; }
+.ps-auth-help,
+.ps-auth-note { color: #64748b; text-align: center; font-size: .78rem; line-height: 1.5; }
+.ps-auth-mobile-brand { margin-bottom: 2.25rem; color: #fff; }
+
+@media (max-width: 991.98px) {
+    .ps-auth-page { min-height: 600px; }
+    .ps-auth-form-panel { padding: 2.5rem 2rem; }
+}
+
+@media (max-width: 575.98px) {
+    .ps-auth-page { padding: 1rem 0 !important; }
+    .ps-auth-card { border-radius: 1.1rem; }
+    .ps-auth-form-panel { padding: 2rem 1.25rem; }
+    .ps-auth-heading { margin-bottom: 1.5rem; }
+    .ps-auth-options { align-items: flex-start !important; flex-direction: column; gap: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ps-auth-submit { transition: none; }
+    .ps-auth-submit:hover { transform: none; }
+}
