@@ -1,0 +1,27 @@
+<?php
+
+use yii\helpers\Html;
+use yii\widgets\ActiveForm;
+
+/** @var yii\web\View $this */
+/** @var common\models\Pergunta $model */
+/** @var yii\widgets\ActiveForm $form */
+?>
+
+<div class="pergunta-form">
+
+    <?php $form = ActiveForm::begin(); ?>
+
+    <?= $form->field($model, 'tema_id')->textInput() ?>
+
+    <?= $form->field($model, 'creation_datetime')->textInput() ?>
+
+    <?= $form->field($model, 'update_datetime')->textInput() ?>
+
+    <div class="form-group">
+        <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
+    </div>
+
+    <?php ActiveForm::end(); ?>
+
+</div>
