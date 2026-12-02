@@ -81,25 +81,28 @@ a.desc:after {
 [data-bs-theme="dark"] .footer-logo-light { display: none; }
 [data-bs-theme="dark"] .footer-logo-dark  { display: inline-block; }
 
-/* Yii brand button */
+/* brand button */
 .btn-yii {
-    background: linear-gradient(135deg, #40B3D8, #3a9cbd);
-    border: none;
+    background: linear-gradient(135deg, #0284c7, #38bdf8);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
     font-weight: 600;
     letter-spacing: .02em;
-    transition: opacity .2s, transform .1s;
+    transition: opacity .2s, transform .1s, box-shadow .2s;
 }
 
 .btn-yii:hover {
-    opacity: .9;
+    color: #ffffff;
+    opacity: .96;
     transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
 }
 
 .btn-yii:active {
     transform: translateY(0);
 }
 
-/* form inputs: seamless icon inside input (Volt style) */
+/* form inputs: seamless icon inside input */
 .form-card .input-group {
     border: var(--bs-border-width) solid var(--bs-border-color);
     border-radius: var(--bs-border-radius);
@@ -126,11 +129,10 @@ a.desc:after {
 }
 
 .form-card .input-group:focus-within {
-    border-color: var(--bs-primary);
-    box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25);
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 .25rem rgba(56, 189, 248, .22);
 }
 
-/* validation styles for browsers that support :has() */
 @supports selector(.input-group:has(.is-invalid)) {
     .form-card .input-group:has(.is-invalid) ~ .invalid-feedback {
         display: block;
@@ -147,7 +149,6 @@ a.desc:after {
     }
 }
 
-/* fallback validation styles for browsers without :has() support */
 @supports not selector(.input-group:has(.is-invalid)) {
     .form-card .invalid-feedback:not(:empty) {
         display: block;
@@ -164,137 +165,6 @@ a.desc:after {
     }
 }
 
-/* login inputs: seamless icon inside input (Volt style) */
-.login-split-card .input-group {
-    border: var(--bs-border-width) solid var(--bs-border-color);
-    border-radius: var(--bs-border-radius);
-    overflow: hidden;
-    transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
-}
-
-.login-split-card .input-group .input-group-text {
-    background: transparent;
-    border: 0;
-    padding-left: 1rem;
-    padding-right: .75rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.login-split-card .input-group .form-control {
-    border: 0;
-    background: transparent;
-}
-
-.login-split-card .input-group .form-control:focus {
-    box-shadow: none;
-}
-
-.login-split-card .input-group:focus-within {
-    border-color: var(--bs-primary);
-    box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .25);
-}
-
-/* validation styles for login split card (browsers with :has()) */
-@supports selector(.input-group:has(.is-invalid)) {
-    .login-split-card .input-group:has(.is-invalid) ~ .invalid-feedback {
-        display: block;
-        margin-top: .35rem;
-        margin-bottom: .5rem;
-    }
-
-    .login-split-card .input-group:has(.is-invalid) {
-        border-color: var(--bs-danger);
-    }
-
-    .login-split-card .input-group:has(.is-invalid):focus-within {
-        box-shadow: 0 0 0 .25rem rgba(var(--bs-danger-rgb), .25);
-    }
-}
-
-/* fallback validation styles for login split card (browsers without :has()) */
-@supports not selector(.input-group:has(.is-invalid)) {
-    .login-split-card .invalid-feedback:not(:empty) {
-        display: block;
-        margin-top: .35rem;
-        margin-bottom: .5rem;
-    }
-
-    .login-split-card .input-group .form-control.is-invalid {
-        border: var(--bs-border-width) solid var(--bs-danger);
-    }
-
-    .login-split-card .input-group .form-control.is-invalid:focus {
-        box-shadow: 0 0 0 .25rem rgba(var(--bs-danger-rgb), .25);
-    }
-}
-
-/* login split card */
-.login-split-card {
-    border-radius: 1rem;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, .10);
-    background-color: var(--bs-gray-100);
-    width: 100%;
-    max-width: 900px;
-}
-
-.login-split-card-wide {
-    max-width: 960px;
-}
-
-.login-brand-title {
-    font-size: 1.75rem;
-    line-height: 1.3;
-}
-
-.login-brand-text {
-    font-size: .9rem;
-}
-
-.login-brand-panel {
-    background: linear-gradient(135deg, #40B3D8 0%, #3a9cbd 40%, #83C933 100%);
-    position: relative;
-    min-height: 480px;
-}
-
-.login-brand-panel::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-        radial-gradient(circle at 20% 80%, rgba(241, 138, 42, .25) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(131, 201, 51, .2) 0%, transparent 40%);
-    pointer-events: none;
-}
-
-.login-btn {
-    background: linear-gradient(135deg, #40B3D8, #3a9cbd);
-    border: none;
-    font-weight: 600;
-    letter-spacing: .02em;
-    transition: opacity .2s, transform .1s;
-}
-
-.login-btn:hover {
-    opacity: .9;
-    transform: translateY(-1px);
-}
-
-.login-btn:active {
-    transform: translateY(0);
-}
-
-/* dark mode login card */
-[data-bs-theme="dark"] .login-split-card {
-    background-color: var(--bs-body-bg);
-    box-shadow: 0 0 0 1px var(--bs-border-color), 0 4px 24px rgba(0, 0, 0, .4);
-}
-
-[data-bs-theme="dark"] .login-mobile-logo {
-    filter: invert(1);
-}
-
 /* contact form textarea height */
 .site-contact textarea.form-control {
     height: 140px;
@@ -303,21 +173,19 @@ a.desc:after {
 /* form cards */
 .form-card {
     border-radius: 1rem;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, .10);
+    box-shadow: 0 4px 24px rgba(2, 6, 23, .22);
 }
 
-/* dark mode: elevate form cards against dark background */
 [data-bs-theme="dark"] .form-card {
-    box-shadow: 0 0 0 1px var(--bs-border-color), 0 4px 24px rgba(0, 0, 0, .4);
+    box-shadow: 0 0 0 1px var(--bs-border-color), 0 4px 24px rgba(2, 6, 23, .45);
 }
 
-/* captcha: blend with card background */
+/* captcha */
 .site-contact img[src*="captcha"] {
     border-radius: var(--bs-border-radius);
     mix-blend-mode: multiply;
 }
 
-/* dark mode: invert captcha for visibility on dark background */
 [data-bs-theme="dark"] .site-contact img[src*="captcha"] {
     mix-blend-mode: screen;
     filter: invert(1) hue-rotate(180deg);
@@ -365,7 +233,7 @@ a.desc:after {
 
 /* hero banner */
 .hero-banner {
-    background: linear-gradient(135deg, #83C933 0%, #3a9cbd 40%, #40B3D8 100%);
+    background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%);
     position: relative;
 }
 
@@ -375,7 +243,7 @@ a.desc:after {
 
 .hero-logo {
     height: 120px;
-    opacity: .45;
+    opacity: .35;
     right: 2.5rem;
     top: 50%;
     transform: translateY(-50%);
@@ -387,9 +255,8 @@ a.desc:after {
     inset: 0;
     border-radius: inherit;
     background:
-        radial-gradient(circle at 15% 85%, rgba(241, 138, 42, .3) 0%, transparent 45%),
-        radial-gradient(circle at 85% 15%, rgba(131, 201, 51, .25) 0%, transparent 40%),
-        radial-gradient(ellipse at 50% 50%, rgba(64, 179, 216, .15) 0%, transparent 60%);
+        radial-gradient(circle at 15% 85%, rgba(224, 242, 254, .28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(255, 255, 255, .2) 0%, transparent 40%);
     pointer-events: none;
 }
 
@@ -400,7 +267,7 @@ a.desc:after {
 
 .extension-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .12) !important;
+    box-shadow: 0 8px 24px rgba(2, 132, 199, .18) !important;
 }
 
 .extension-icon {
@@ -408,54 +275,61 @@ a.desc:after {
     line-height: 1;
 }
 
-/* dark mode: extension cards */
 [data-bs-theme="dark"] .extension-card {
     background-color: var(--bs-body-bg);
-    box-shadow: 0 0 0 1px var(--bs-border-color), 0 2px 8px rgba(0, 0, 0, .3);
+    box-shadow: 0 0 0 1px var(--bs-border-color), 0 2px 8px rgba(2, 6, 23, .35);
 }
 
 [data-bs-theme="dark"] .extension-card:hover {
-    box-shadow: 0 0 0 1px var(--bs-border-color), 0 8px 24px rgba(0, 0, 0, .4) !important;
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, .4), 0 8px 24px rgba(2, 6, 23, .45) !important;
 }
 
 /* ==========================================================
-   Psilingo – Modern Dark EdTech (página inicial)
+   Psilingo – Голубо-белая минималистичная тема
    ========================================================== */
 
 :root {
-    --ps-bg-0: #0b0f19;
-    --ps-bg-1: #111827;
-    --ps-text: #f3f4f6;
-    --ps-text-soft: #cbd5e1;   /* contraste ~11:1 sobre #0b0f19 */
-    --ps-border: rgba(255, 255, 255, 0.08);
-    --ps-border-hover: rgba(129, 140, 248, 0.55);
-    --ps-accent-1: #6366f1;    /* indigo */
-    --ps-accent-2: #a855f7;    /* violeta */
-    --ps-accent-3: #34d399;    /* esmeralda (apoio) */
+    --ps-bg-0: #090e1a;
+    --ps-bg-1: #0f172a;
+    --ps-text: #f8fafc;
+    --ps-text-soft: #cbd5e1;
+    --ps-border: rgba(186, 230, 253, 0.14);
+    --ps-border-hover: rgba(56, 189, 248, 0.55);
+    --ps-accent-1: #0284c7;
+    --ps-accent-2: #38bdf8;
+    --ps-accent-ice: #e0f2fe;
+    --ps-accent-frost: #bae6fd;
 }
 
-/* ---------- Fundo global em camadas ---------- */
+/* ---------- Fundo global ---------- */
 body {
     color: var(--ps-text);
     background-color: var(--ps-bg-0);
     background-image:
-        radial-gradient(900px 500px at 15% -10%, rgba(0, 0, 0, 0.18), transparent 60%),
-        radial-gradient(700px 450px at 90% 0%, rgba(168, 85, 247, 0.14), transparent 60%),
+        radial-gradient(850px 460px at 15% -8%, rgba(56, 189, 248, 0.14), transparent 60%),
+        radial-gradient(750px 420px at 88% 4%, rgba(186, 230, 253, 0.08), transparent 60%),
         linear-gradient(180deg, var(--ps-bg-0) 0%, var(--ps-bg-1) 100%);
     background-attachment: fixed;
 }
 
-/* ---------- Navegação / footer em harmonia ---------- */
+/* ---------- Navegação ---------- */
 #header .navbar,
 .navbar.navbar-dark {
-    background: rgba(11, 15, 25, 0.72) !important;
+    background: rgba(9, 14, 26, 0.78) !important;
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--ps-border);
 }
-.navbar .nav-link { color: var(--ps-text-soft); transition: color .2s ease; }
+
+.navbar .nav-link {
+    color: var(--ps-text-soft);
+    transition: color .2s ease;
+}
+
 .navbar .nav-link:hover,
-.navbar .nav-link:focus-visible { color: #fff; }
+.navbar .nav-link:focus-visible {
+    color: #ffffff;
+}
 
 /* ---------- Hero ---------- */
 .psilingo-home .ps-hero {
@@ -463,32 +337,36 @@ body {
     isolation: isolate;
     padding: 2rem 0 1rem;
 }
+
 .psilingo-home .ps-hero::before {
     content: "";
     position: absolute;
-    inset: -20% 0 auto 0;
-    height: 520px;
+    inset: -15% 0 auto 0;
+    height: 460px;
     margin: 0 auto;
-    max-width: 900px;
-    background: radial-gradient(closest-side, rgba(99, 102, 241, 0.35), rgba(168, 85, 247, 0.12) 55%, transparent 75%);
-    filter: blur(30px);
+    max-width: 820px;
+    background: radial-gradient(closest-side, rgba(56, 189, 248, 0.22), rgba(186, 230, 253, 0.08) 55%, transparent 75%);
+    filter: blur(28px);
     z-index: -1;
     pointer-events: none;
 }
+
 .psilingo-home .ps-hero-title {
     font-weight: 800;
     letter-spacing: -0.03em;
     line-height: 1.08;
     font-size: clamp(2.2rem, 6vw, 4rem);
-    color: #fff;
+    color: #ffffff;
 }
+
 .psilingo-home .ps-gradient-text {
-    background: linear-gradient(90deg, #818cf8 0%, #c084fc 55%, #34d399 100%);
+    background: linear-gradient(90deg, #ffffff 0%, #e0f2fe 45%, #38bdf8 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     color: transparent;
 }
+
 .psilingo-home .ps-lead {
     max-width: 40rem;
     margin-top: 1.25rem;
@@ -504,48 +382,53 @@ body {
     border-radius: 999px;
     font-size: .8rem;
     font-weight: 600;
-    color: var(--ps-text-soft);
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid var(--ps-border);
+    color: var(--ps-accent-frost);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(186, 230, 253, 0.22);
 }
+
 .psilingo-home .ps-badge-accent {
-    color: #c7d2fe;
-    background: rgba(99, 102, 241, 0.14);
-    border-color: rgba(129, 140, 248, 0.35);
+    color: #ffffff;
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(56, 189, 248, 0.22));
+    border-color: rgba(186, 230, 253, 0.45);
 }
 
 /* ---------- Botões ---------- */
 .psilingo-home .ps-btn-primary {
-    color: #fff;
+    color: #ffffff;
     font-weight: 600;
-    border: 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: .75rem;
     background: linear-gradient(135deg, var(--ps-accent-1), var(--ps-accent-2));
-    box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+    box-shadow: 0 8px 24px rgba(14, 165, 233, 0.28);
     transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
 }
+
 .psilingo-home .ps-btn-primary:hover {
-    color: #fff;
+    color: #ffffff;
     transform: translateY(-2px);
-    filter: brightness(1.08);
-    box-shadow: 0 12px 30px rgba(99, 102, 241, 0.45);
+    filter: brightness(1.06);
+    box-shadow: 0 12px 28px rgba(56, 189, 248, 0.36);
 }
+
 .psilingo-home .ps-btn-outline {
-    color: var(--ps-text);
+    color: var(--ps-accent-frost);
     font-weight: 600;
     border-radius: .75rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(255, 255, 255, 0.03);
-    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    border: 1px solid rgba(186, 230, 253, 0.32);
+    background: rgba(15, 23, 42, 0.55);
+    transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
 }
+
 .psilingo-home .ps-btn-outline:hover {
-    color: #fff;
-    background: rgba(129, 140, 248, 0.14);
-    border-color: var(--ps-border-hover);
+    color: #ffffff;
+    background: rgba(56, 189, 248, 0.16);
+    border-color: var(--ps-accent-2);
 }
+
 .psilingo-home .ps-btn-primary:focus-visible,
 .psilingo-home .ps-btn-outline:focus-visible {
-    outline: 2px solid #000000;
+    outline: 2px solid var(--ps-accent-ice);
     outline-offset: 3px;
 }
 
@@ -553,33 +436,41 @@ body {
 .psilingo-home .ps-section-title {
     font-weight: 700;
     letter-spacing: -0.02em;
-    color: #fff;
+    color: #ffffff;
     margin-bottom: .5rem;
 }
+
 .psilingo-home .ps-section-sub {
     max-width: 34rem;
     margin-bottom: 2.5rem;
     color: var(--ps-text-soft);
 }
-.psilingo-home .body-content > section + section { padding-top: 2rem; }
 
-/* ---------- Cards glassmorphism ---------- */
+.psilingo-home .body-content > section + section {
+    padding-top: 2rem;
+}
+
+/* ---------- Cards ---------- */
 .psilingo-home .ps-card {
     padding: 2rem 1.5rem;
     border-radius: 1.25rem;
-    background: rgba(255, 255, 255, 0.04);
+    background: #111827;
     border: 1px solid var(--ps-border);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.35);
+    transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
+
 .psilingo-home .ps-card:hover {
     transform: translateY(-4px);
     border-color: var(--ps-border-hover);
-    box-shadow: 0 16px 40px rgba(99, 102, 241, 0.2);
+    box-shadow: 0 16px 38px rgba(2, 132, 199, 0.2);
 }
-.psilingo-home .ps-card h3 { color: #fff; font-weight: 700; }
+
+.psilingo-home .ps-card h3 {
+    color: #ffffff;
+    font-weight: 700;
+}
+
 .psilingo-home .ps-text {
     color: var(--ps-text-soft);
     line-height: 1.65;
@@ -593,9 +484,9 @@ body {
     width: 3.5rem;
     height: 3.5rem;
     border-radius: 1rem;
-    color: #c7d2fe;
-    background: linear-gradient(135deg, rgba(99, 102, 241, 0.28), rgba(168, 85, 247, 0.2));
-    border: 1px solid rgba(129, 140, 248, 0.35);
+    color: var(--ps-accent-ice);
+    background: linear-gradient(135deg, rgba(2, 132, 199, 0.28), rgba(56, 189, 248, 0.16));
+    border: 1px solid rgba(186, 230, 253, 0.3);
 }
 
 /* ---------- Avatares da equipa ---------- */
@@ -607,12 +498,19 @@ body {
     border-radius: 50%;
     font-size: 1.6rem;
     font-weight: 700;
-    color: #fff;
+    color: #ffffff;
     background: linear-gradient(135deg, var(--ps-accent-1), var(--ps-accent-2));
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.06), 0 10px 24px rgba(99, 102, 241, 0.35);
+    box-shadow: 0 0 0 4px rgba(224, 242, 254, 0.12), 0 10px 24px rgba(14, 165, 233, 0.28);
 }
-.psilingo-home .ps-avatar-2 { background: linear-gradient(135deg, #8b5cf6, #ec4899); }
-.psilingo-home .ps-avatar-3 { background: linear-gradient(135deg, #10b981, #6366f1); }
+
+.psilingo-home .ps-avatar-2 {
+    background: linear-gradient(135deg, #0369a1, #7dd3fc);
+}
+
+.psilingo-home .ps-avatar-3 {
+    background: linear-gradient(135deg, #0284c7, #e0f2fe);
+    color: #082f49;
+}
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 575.98px) {
@@ -620,11 +518,9 @@ body {
     .psilingo-home .ps-hero .btn { width: 100%; }
 }
 
-/* Scroll suave para os botões do Hero */
 html { scroll-behavior: smooth; }
 #idiomas, #equipa { scroll-margin-top: 5rem; }
 
-/* Respeitar preferência de movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .psilingo-home .ps-card,
@@ -639,55 +535,72 @@ html { scroll-behavior: smooth; }
     max-width: 80rem;
     padding: 2.5rem;
 }
+
 .psilingo-home .ps-mission:hover {
     transform: none;
     border-color: var(--ps-border);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 12px 32px rgba(2, 6, 23, 0.35);
 }
-.psilingo-home .ps-mission .ps-text { margin-bottom: 1rem; }
+
+.psilingo-home .ps-mission .ps-text {
+    margin-bottom: 1rem;
+}
+
 @media (max-width: 575.98px) {
     .psilingo-home .ps-mission { padding: 1.5rem 1.25rem; }
 }
 
 /* ---------- Footer ---------- */
 .ps-footer {
-    background: #080b12;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: #060a13;
+    border-top: 1px solid var(--ps-border);
     color: var(--ps-text-soft);
 }
+
 .ps-footer .ps-footer-brand {
     font-size: 1.5rem;
     font-weight: 800;
     letter-spacing: -0.02em;
-    color: #fff;
+    color: #ffffff;
     text-decoration: none;
 }
+
 .ps-footer .ps-footer-slogan {
     max-width: 22rem;
     margin-top: .75rem;
     line-height: 1.6;
 }
+
 .ps-footer .ps-footer-title {
     font-size: .95rem;
     font-weight: 700;
-    color: #fff;
+    color: #ffffff;
     margin-bottom: 1rem;
 }
+
 .ps-footer .ps-footer-links {
     list-style: none;
     margin: 0;
     padding: 0;
 }
-.ps-footer .ps-footer-links li + li { margin-top: .5rem; }
+
+.ps-footer .ps-footer-links li + li {
+    margin-top: .5rem;
+}
+
 .ps-footer .ps-footer-links a {
     color: var(--ps-text-soft);
     text-decoration: none;
     transition: color .2s ease;
 }
+
 .ps-footer .ps-footer-links a:hover,
-.ps-footer .ps-footer-links a:focus-visible { color: #fff; }
+.ps-footer .ps-footer-links a:focus-visible {
+    color: var(--ps-accent-frost);
+}
+
 .ps-footer .ps-footer-bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--ps-border);
     padding: 1.25rem 0;
     font-size: .875rem;
     color: #94a3b8;
@@ -700,10 +613,11 @@ html { scroll-behavior: smooth; }
     padding: 0;
     overflow: hidden;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.18);
+    border: 2px solid rgba(224, 242, 254, 0.28);
     background: none;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.4);
 }
+
 .psilingo-home .ps-flag svg {
     display: block;
     width: 100%;
@@ -712,223 +626,285 @@ html { scroll-behavior: smooth; }
 
 /* ---------- Autenticação PsiLingo ---------- */
 .ps-auth-page {
-    position: relative;
-    min-height: 680px;
-    isolation: isolate;
+    --auth-sky: #38bdf8;
+    --auth-sky-deep: #0284c7;
+    --auth-ice: #e0f2fe;
+    --auth-surface: #0f172a;
+    --auth-panel: #111827;
+    --auth-border: rgba(186, 230, 253, 0.18);
+    --auth-text: #f8fafc;
+    --auth-muted: #94a3b8;
+
+    min-height: calc(100vh - 90px);
+    background: transparent;
 }
 
-.ps-auth-page::before,
-.ps-auth-page::after {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
-    border-radius: 50%;
-    filter: blur(8px);
-}
-
-.ps-auth-page::before {
-    width: 280px;
-    height: 280px;
-    top: 5%;
-    left: 4%;
-    background: rgba(99, 102, 241, .16);
-}
-
-.ps-auth-page::after {
-    width: 340px;
-    height: 340px;
-    right: 3%;
-    bottom: 0;
-    background: rgba(168, 85, 247, .14);
-}
-
-.ps-auth-card {
+.ps-auth-card--stacked {
     width: 100%;
-    max-width: 920px;
+    max-width: 440px;
     overflow: hidden;
-    border: 1px solid var(--ps-border);
-    border-radius: 1.5rem;
-    background: rgba(17, 24, 39, .78);
-    box-shadow: 0 24px 70px rgba(0, 0, 0, .32), 0 0 0 1px rgba(255, 255, 255, .02);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--auth-border);
+    border-radius: 1.25rem;
+    background: var(--auth-panel);
+    box-shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
 }
 
-.ps-auth-card-signup { max-width: 940px; }
-
-.ps-auth-aside {
-    position: relative;
-    z-index: 0;
-    min-height: 610px;
-    overflow: hidden;
-    color: #fff;
+.ps-auth-top {
+    padding: 1.75rem 2rem 1.5rem;
+    background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 52%, #38bdf8 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    color: #082f49;
 }
 
-.ps-auth-aside::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 10% 90%, rgba(52, 211, 153, .28), transparent 35%),
-        radial-gradient(circle at 90% 10%, rgba(192, 132, 252, .32), transparent 42%),
-        linear-gradient(145deg, #3730a3 0%, #6366f1 45%, #8b5cf6 100%);
-}
-
-.ps-auth-aside-signup::before {
-    background: radial-gradient(circle at 15% 85%, rgba(52, 211, 153, .32), transparent 35%),
-        radial-gradient(circle at 90% 10%, rgba(129, 140, 248, .35), transparent 42%),
-        linear-gradient(145deg, #312e81 0%, #7c3aed 52%, #a855f7 100%);
-}
-
-.ps-auth-aside-content {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    width: 100%;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: 2.75rem;
-}
-
-.ps-auth-illustration {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 230px;
-    margin: 1.25rem 0;
-}
-
-.ps-auth-illustration img {
-    display: block;
-    width: 230px !important;
-    height: 230px !important;
-    max-width: 100% !important;
-    object-fit: contain;
-    filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .24));
-}
-
-.ps-auth-logo,
-.ps-auth-mobile-brand {
+.ps-auth-brand {
     display: inline-flex;
     align-items: center;
-    gap: .65rem;
-    color: #fff;
-    font-size: 1.35rem;
-    font-weight: 800;
-    letter-spacing: -.04em;
+    gap: 0.65rem;
+    margin-bottom: 1.1rem;
+    color: #082f49;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     text-decoration: none;
 }
 
-.ps-auth-logo img,
-.ps-auth-mobile-brand img {
-    width: 2.6rem;
-    height: 2.6rem;
-    border-radius: .8rem;
-    background: #fff;
+.ps-auth-brand:hover {
+    color: #0c4a6e;
+}
+
+.ps-auth-brand img {
+    width: 40px;
+    height: 40px;
+    padding: 4px;
+    border-radius: 0.7rem;
+    background: #ffffff;
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.18);
     object-fit: contain;
-    padding: .18rem;
 }
 
-.site-login .ps-auth-logo img,
-.site-login .ps-auth-mobile-brand img {
-    width: 42px !important;
-    height: 42px !important;
-    max-width: 42px !important;
-    max-height: 42px !important;
-}
-
-.ps-auth-aside h2 {
-    margin: 0 0 1rem;
-    font-size: clamp(2rem, 3vw, 2.7rem);
+.ps-auth-heading h1 {
+    margin: 0 0 0.3rem;
+    color: #082f49;
+    font-size: 1.6rem;
     font-weight: 800;
-    letter-spacing: -.045em;
-    line-height: 1.08;
+    letter-spacing: -0.025em;
 }
 
-.ps-auth-aside h2 span { color: #c7d2fe; }
-.ps-auth-aside p { max-width: 20rem; margin: 0; color: rgba(255, 255, 255, .78); line-height: 1.65; }
-
-.ps-auth-kicker {
-    display: inline-block;
-    margin-bottom: .85rem;
-    color: #a5b4fc;
-    font-size: .72rem;
-    font-weight: 800;
-    letter-spacing: .13em;
-    text-transform: uppercase;
+.ps-auth-heading p {
+    margin: 0;
+    color: #0c4a6e;
+    font-size: 0.92rem;
+    font-weight: 500;
 }
 
-.ps-auth-aside .ps-auth-kicker { color: #c7d2fe; }
-
-.ps-auth-dots,
-.ps-auth-progress { display: flex; gap: .45rem; }
-.ps-auth-dots i,
-.ps-auth-progress span { display: block; width: 2rem; height: .3rem; border-radius: 99px; background: rgba(255, 255, 255, .28); }
-.ps-auth-dots i:first-child,
-.ps-auth-progress span:first-child { background: #fff; }
-
-.ps-auth-form-panel {
-    position: relative;
-    z-index: 1;
-    height: 100%;
-    padding: 3.25rem 3.5rem;
-    background: rgba(17, 24, 39, .94);
+.ps-auth-body {
+    padding: 1.75rem 2rem 2rem;
 }
 
-/* O formulário de login deve ficar totalmente opaco sobre o painel visual. */
-.site-login .ps-auth-form-panel {
-    background: #111827;
+.ps-auth-body .form-label {
+    color: #e2e8f0;
+    margin-bottom: 0.4rem;
 }
 
-.site-login .ps-auth-form-panel .input-group {
-    background: #111827;
+.ps-auth-input-group {
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 0.7rem;
+    background: var(--auth-surface);
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.site-login .ps-auth-form-panel .form-control {
-    background: #111827;
+.ps-auth-input-group:focus-within {
+    border-color: var(--auth-sky);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
 }
-.ps-auth-heading { margin-bottom: 2rem; }
-.ps-auth-heading h1 { margin: 0 0 .55rem; color: #fff; font-size: clamp(1.8rem, 4vw, 2.3rem); font-weight: 800; letter-spacing: -.045em; }
-.ps-auth-heading p { margin: 0; color: var(--ps-text-soft); line-height: 1.55; }
-.ps-auth-form-panel .form-label { color: #e2e8f0; }
-.ps-auth-form-panel .input-group { border-color: rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .035); }
-.ps-auth-form-panel .input-group .input-group-text { color: #a5b4fc; background: transparent; }
-.ps-auth-form-panel .form-control { color: #fff; background: transparent; }
-.ps-auth-form-panel .form-control::placeholder { color: #64748b; }
-.ps-auth-form-panel .form-control:focus { color: #fff; }
-.ps-auth-form-panel .form-check-label { color: var(--ps-text-soft); font-size: .85rem; }
-.ps-auth-form-panel .form-check-input { background-color: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .22); }
-.ps-auth-form-panel .form-check-input:checked { border-color: var(--ps-accent-1); background-color: var(--ps-accent-1); }
-.ps-auth-options { color: var(--ps-text-soft); }
-.ps-auth-options .form-group { margin: 0; }
+
+.ps-auth-input-group .input-group-text {
+    border: 0;
+    background: transparent;
+    color: var(--auth-sky);
+    padding-inline: 0.85rem;
+}
+
+.ps-auth-input-group .form-control {
+    border: 0;
+    background: transparent;
+    color: var(--auth-text);
+    padding: 0.72rem 0.85rem 0.72rem 0.25rem;
+    font-size: 0.95rem;
+}
+
+.ps-auth-input-group .form-control::placeholder {
+    color: #64748b;
+}
+
+.ps-auth-input-group .form-control:focus {
+    background: transparent;
+    color: var(--auth-text);
+    box-shadow: none;
+}
+
+.ps-auth-body .form-check-label {
+    color: var(--auth-muted);
+    font-size: 0.86rem;
+    cursor: pointer;
+}
+
+.ps-auth-body .form-check-input {
+    background-color: var(--auth-surface);
+    border-color: rgba(148, 163, 184, 0.35);
+    cursor: pointer;
+}
+
+.ps-auth-body .form-check-input:checked {
+    background-color: var(--auth-sky-deep);
+    border-color: var(--auth-sky);
+}
+
 .ps-auth-options a,
 .ps-auth-switch a,
-.ps-auth-help a { color: #a5b4fc; font-weight: 600; text-decoration: none; }
+.ps-auth-help a {
+    color: var(--auth-sky);
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.ps-auth-options a {
+    font-size: 0.86rem;
+}
+
 .ps-auth-options a:hover,
 .ps-auth-switch a:hover,
-.ps-auth-help a:hover { color: #c4b5fd; text-decoration: underline; }
-.ps-auth-submit { border: 0; border-radius: .8rem; color: #fff; font-weight: 700; background: linear-gradient(135deg, var(--ps-accent-1), var(--ps-accent-2)); box-shadow: 0 10px 26px rgba(99, 102, 241, .3); transition: transform .2s ease, filter .2s ease, box-shadow .2s ease; }
-.ps-auth-submit:hover { color: #fff; filter: brightness(1.1); transform: translateY(-2px); box-shadow: 0 14px 32px rgba(99, 102, 241, .42); }
-.ps-auth-submit:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
-.ps-auth-switch { margin: 1.5rem 0 .65rem; color: var(--ps-text-soft); text-align: center; font-size: .92rem; }
-.ps-auth-help,
-.ps-auth-note { color: #64748b; text-align: center; font-size: .78rem; line-height: 1.5; }
-.ps-auth-mobile-brand { margin-bottom: 2.25rem; color: #fff; }
+.ps-auth-help a:hover {
+    color: var(--auth-ice);
+    text-decoration: underline;
+}
 
-@media (max-width: 991.98px) {
-    .ps-auth-page { min-height: 600px; }
-    .ps-auth-form-panel { padding: 2.5rem 2rem; }
+.ps-auth-submit {
+    padding: 0.75rem 1.25rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0.7rem;
+    background: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+    color: #ffffff;
+    font-size: 0.98rem;
+    font-weight: 600;
+    transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ps-auth-submit:hover {
+    color: #ffffff;
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(14, 165, 233, 0.28);
+}
+
+.ps-auth-submit:active {
+    transform: translateY(0);
+}
+
+.ps-auth-submit:focus-visible {
+    outline: 2px solid var(--auth-ice);
+    outline-offset: 2px;
+}
+
+.ps-auth-switch {
+    margin: 1.4rem 0 0.45rem;
+    color: var(--auth-muted);
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.ps-auth-help {
+    text-align: center;
+    font-size: 0.82rem;
+}
+
+.ps-auth-note {
+    color: var(--auth-muted);
+    text-align: center;
+    font-size: 0.8rem;
+    line-height: 1.5;
 }
 
 @media (max-width: 575.98px) {
-    .ps-auth-page { padding: 1rem 0 !important; }
-    .ps-auth-card { border-radius: 1.1rem; }
-    .ps-auth-form-panel { padding: 2rem 1.25rem; }
-    .ps-auth-heading { margin-bottom: 1.5rem; }
-    .ps-auth-options { align-items: flex-start !important; flex-direction: column; gap: .75rem; }
+    .ps-auth-card--stacked {
+        border-radius: 1rem;
+    }
+
+    .ps-auth-top {
+        padding: 1.4rem 1.25rem 1.25rem;
+    }
+
+    .ps-auth-body {
+        padding: 1.4rem 1.25rem 1.5rem;
+    }
+
+    .ps-auth-options {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 0.65rem;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .ps-auth-submit { transition: none; }
-    .ps-auth-submit:hover { transform: none; }
+    .ps-auth-input-group,
+    .ps-auth-submit,
+    .ps-auth-options a,
+    .ps-auth-switch a,
+    .ps-auth-help a {
+        transition: none;
+    }
+
+    .ps-auth-submit:hover {
+        transform: none;
+    }
+}
+
+/* Немного шире карточка контактов, чтобы поля Имя/Email и капча помещались свободно */
+.ps-auth-card--contact {
+    max-width: 60rem;
+}
+
+.ps-auth-body .ps-contact-textarea {
+    min-height: 120px;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: var(--auth-surface);
+    color: var(--auth-text);
+    padding: 0.72rem 0.9rem;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ps-auth-body .ps-contact-textarea::placeholder {
+    color: #64748b;
+}
+
+.ps-auth-body .ps-contact-textarea:focus {
+    background: var(--auth-surface);
+    color: var(--auth-text);
+    border-color: var(--auth-sky);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+.ps-contact-captcha img[src*="captcha"] {
+    border-radius: 0.6rem;
+    border: 1px solid rgba(186, 230, 253, 0.2);
+}
+
+.ps-auth-body .ps-captcha-input {
+    max-width: 150px;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: var(--auth-surface);
+    color: var(--auth-text);
+    padding: 0.65rem 0.8rem;
+}
+
+.ps-auth-body .ps-captcha-input:focus {
+    background: var(--auth-surface);
+    color: var(--auth-text);
+    border-color: var(--auth-sky);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
 }
