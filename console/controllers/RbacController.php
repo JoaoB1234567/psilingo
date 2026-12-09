@@ -40,22 +40,22 @@ class RbacController extends Controller
         $deleteUser->description = 'Desativar/Ativar utilizadores (Soft Delete)';
         $auth->add($deleteUser);
 
-        // --- CRUD Cursos / Línguas (RF-BO-03, RF-BO-04, RF-BO-05) ---
-        $createCourse = $auth->createPermission('createCourse');
-        $createCourse->description = 'Criar cursos/línguas';
-        $auth->add($createCourse);
+        // --- CRUD Línguas (RF-BO-03, RF-BO-04, RF-BO-05) ---
+        $createLanguage = $auth->createPermission('createLanguage');
+        $createLanguage->description = 'Criar línguas';
+        $auth->add($createLanguage);
 
-        $viewCourses = $auth->createPermission('viewCourses');
-        $viewCourses->description = 'Visualizar cursos/línguas (RF-FO-01, RF-FO-02)';
-        $auth->add($viewCourses);
+        $viewLanguage = $auth->createPermission('viewLanguage');
+        $viewLanguage->description = 'Visualizar línguas (RF-FO-01, RF-FO-02)';
+        $auth->add($viewLanguage);
 
-        $updateCourse = $auth->createPermission('updateCourse');
-        $updateCourse->description = 'Editar cursos/línguas';
-        $auth->add($updateCourse);
+        $updateLanguage = $auth->createPermission('updateLanguage');
+        $updateLanguage->description = 'Editar línguas';
+        $auth->add($updateLanguage);
 
-        $deleteCourse = $auth->createPermission('deleteCourse');
-        $deleteCourse->description = 'Remover cursos/línguas';
-        $auth->add($deleteCourse);
+        $deleteLanguage = $auth->createPermission('deleteLanguage');
+        $deleteLanguage->description = 'Remover línguas';
+        $auth->add($deleteLanguage);
 
         // --- CRUD Temas e Níveis ---
         $createTheme = $auth->createPermission('createTheme');
@@ -63,7 +63,7 @@ class RbacController extends Controller
         $auth->add($createTheme);
 
         $viewThemes = $auth->createPermission('viewThemes');
-        $viewThemes->description = 'Visualizar temas e níveis dos cursos';
+        $viewThemes->description = 'Visualizar temas e níveis das línguas';
         $auth->add($viewThemes);
 
         $updateTheme = $auth->createPermission('updateTheme');
@@ -91,18 +91,18 @@ class RbacController extends Controller
         $deleteExercise->description = 'Eliminar perguntas e respostas';
         $auth->add($deleteExercise);
 
-        // --- Revisão de Conteúdos / Histórico Global (Administrador de Cursos) ---
+        // --- Revisão de Conteúdos / Histórico Global (Administrador de Línguas) ---
         $reviewContent = $auth->createPermission('reviewContent');
         $reviewContent->description = 'Consultar histórico global de exercícios realizados e rever conteúdos';
         $auth->add($reviewContent);
 
         // --- Permissões Exclusivas do Cliente Autenticado (Front-Office / App Mobile) ---
         $enrollCourse = $auth->createPermission('enrollCourse');
-        $enrollCourse->description = 'Inscrever-se num curso/língua (lingua_has_utilizador)';
+        $enrollCourse->description = 'Inscrever-se numa língua (lingua_has_utilizador)';
         $auth->add($enrollCourse);
 
         $solveExercises = $auth->createPermission('solveExercises');
-        $solveExercises->description = 'Aceder aos conteúdos dos cursos inscritos e resolver exercícios (RF-FO-03, RF-FO-05)';
+        $solveExercises->description = 'Aceder aos conteúdos das línguas inscritas e resolver exercícios (RF-FO-03, RF-FO-05)';
         $auth->add($solveExercises);
 
         $viewOwnProgress = $auth->createPermission('viewOwnProgress');
@@ -123,7 +123,7 @@ class RbacController extends Controller
         $auth->add($clienteAutenticado);
 
         $gestorCursos = $auth->createRole('gestorCursos');
-        $gestorCursos->description = 'Administrador de Cursos (Back-office)';
+        $gestorCursos->description = 'Gestor de Línguas / Conteúdos (Back-office)';
         $auth->add($gestorCursos);
 
         $sysAdmin = $auth->createRole('sysAdmin');
@@ -136,20 +136,20 @@ class RbacController extends Controller
         // ==========================================
 
         // --- Cliente Autenticado ---
-        $auth->addChild($clienteAutenticado, $viewCourses);
+        $auth->addChild($clienteAutenticado, $viewLanguage);
         $auth->addChild($clienteAutenticado, $viewThemes);
         $auth->addChild($clienteAutenticado, $enrollCourse);
         $auth->addChild($clienteAutenticado, $solveExercises);
         $auth->addChild($clienteAutenticado, $viewOwnProgress);
         $auth->addChild($clienteAutenticado, $manageOwnProfile);
 
-        // --- Administrador de Cursos ---
+        // --- Gestor de Línguas / Conteúdos ---
         $auth->addChild($gestorCursos, $accessBackend);
-        // CRUD Cursos
-        $auth->addChild($gestorCursos, $createCourse);
-        $auth->addChild($gestorCursos, $viewCourses);
-        $auth->addChild($gestorCursos, $updateCourse);
-        $auth->addChild($gestorCursos, $deleteCourse);
+        // CRUD Línguas
+        $auth->addChild($gestorCursos, $createLanguage);
+        $auth->addChild($gestorCursos, $viewLanguage);
+        $auth->addChild($gestorCursos, $updateLanguage);
+        $auth->addChild($gestorCursos, $deleteLanguage);
         // CRUD Temas/Níveis
         $auth->addChild($gestorCursos, $createTheme);
         $auth->addChild($gestorCursos, $viewThemes);
@@ -163,7 +163,7 @@ class RbacController extends Controller
         // Revisão de conteúdos / histórico
         $auth->addChild($gestorCursos, $reviewContent);
 
-        // --- Sys Admin (CRUD Utilizadores + Herda Administrador de Cursos) ---
+        // --- Sys Admin (CRUD Utilizadores + Herda Gestor de Línguas) ---
         $auth->addChild($sysAdmin, $createUser);
         $auth->addChild($sysAdmin, $viewUsers);
         $auth->addChild($sysAdmin, $updateUser);

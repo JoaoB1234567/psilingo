@@ -36,6 +36,47 @@ use yii\helpers\Html;
                         'url' => ['/user/index'],
                         'visible' => Yii::$app->user->can('viewUsers'),
                     ],
+
+                    [
+                        'label' => 'Lingua',
+                        'icon' => 'language',
+                        'url' => ['/lingua/index'],
+                        'visible' => Yii::$app->user->can('viewLanguage'),
+                    ],
+                    [
+                        'label' => 'Niveis',
+                        'icon' => 'layer-group',
+                        'url' => ['/nivel/index'],
+                        'visible' => Yii::$app->user->can('viewLevels'),
+                    ],
+                    [
+                        'label' => 'Temas',
+                        'icon' => 'book-open',
+                        'url' => ['/tema/index'],
+                        'visible' => Yii::$app->user->can('viewThemes'),
+                    ],
+
+                    [
+                        'label' => 'Perguntas',
+                        'icon' => 'font',
+                        'url' => ['/palavra/index'],
+                        'visible' => Yii::$app->user->can('viewWords'),
+                    ],
+
+                    [
+                        'label' => 'Respostas',
+                        'icon' => 'check-circle',
+                        'url' => ['/resposta/index'],
+                        'visible' => Yii::$app->user->can('viewAnswers'),
+                    ],
+                    [
+                        'label' => 'Nível-Língua',
+                        'icon' => 'link',
+                        'url' => ['/nivel-has-lingua/index'],
+                        'visible' => Yii::$app->user->can('viewLevelLanguage'),
+                    ],
+
+                    
                 ],
             ]); ?>
         </nav>
