@@ -6,23 +6,18 @@ use yii\widgets\DetailView;
 /** @var yii\web\View $this */
 /** @var common\models\Pergunta $model */
 
-$this->title = $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Perguntas', 'url' => ['index']];
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = 'Perguntas';
 \yii\web\YiiAsset::register($this);
 ?>
 <div class="pergunta-view">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+    <h2 class="record-heading"><?= Html::encode('Pergunta #' . $model->id) ?></h2>
 
     <p>
-        <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
-        <?= Html::a('Delete', ['delete', 'id' => $model->id], [
+        <?= Html::a('Editar', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
+        <?= Html::a('Eliminar', ['delete', 'id' => $model->id], [
             'class' => 'btn btn-danger',
-            'data' => [
-                'confirm' => 'Are you sure you want to delete this item?',
-                'method' => 'post',
-            ],
+            'data' => ['confirm' => 'Tem a certeza de que pretende eliminar esta pergunta?', 'method' => 'post'],
         ]) ?>
     </p>
 
@@ -30,10 +25,21 @@ $this->params['breadcrumbs'][] = $this->title;
         'model' => $model,
         'attributes' => [
             'id',
-            'tema_id',
+            ['label' => 'Tema', 'value' => $model->tema?->nome ?? '—'],
+            ['label' => 'Pergunta', 'attribute' => 'enunciado'],
             'creation_datetime',
             'update_datetime',
         ],
     ]) ?>
 
+    <h3>Respostas</h3>
+    <?php if ($model->respostas): ?>
+        <ol>
+            <?php foreach ($model->respostas as $resposta): ?>
+                <li><?= Html::encode($resposta->resposta) ?></li>
+            <?php endforeach; ?>
+        </ol>
+    <?php else: ?>
+        <p class="text-muted">Esta pergunta ainda não tem respostas.</p>
+    <?php endif; ?>
 </div>

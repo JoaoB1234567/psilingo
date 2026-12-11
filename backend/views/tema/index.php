@@ -10,11 +10,8 @@ use yii\grid\GridView;
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
 $this->title = 'Temas';
-$this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="tema-index">
-
-    <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
         <?= Html::a('Create Tema', ['create'], ['class' => 'btn btn-success']) ?>
@@ -27,8 +24,16 @@ $this->params['breadcrumbs'][] = $this->title;
             ['class' => 'yii\grid\SerialColumn'],
 
             'id',
-            'lingua_id',
-            'nivel_id',
+            [
+                'attribute' => 'lingua_id',
+                'label' => 'Língua',
+                'value' => static fn ($model) => $model->lingua?->nome ?? '—',
+            ],
+            [
+                'attribute' => 'nivel_id',
+                'label' => 'Nível',
+                'value' => static fn ($model) => $model->nivel?->nivel ?? '—',
+            ],
             'nome',
             'creation_datetime',
             //'update_datetime',

@@ -3,142 +3,163 @@
 namespace backend\controllers;
 
 use common\models\Pergunta;
+use common\models\Resposta;
+use common\models\Tema;
+use Yii;
 use yii\data\ActiveDataProvider;
+use yii\db\Exception as DbException;
+use yii\filters\AccessControl;
+use yii\filters\VerbFilter;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
-use yii\filters\VerbFilter;
+use yii\web\Response;
 
-/**
- * PerguntaController implements the CRUD actions for Pergunta model.
- */
 class PerguntaController extends Controller
 {
-    /**
-     * @inheritDoc
-     */
     public function behaviors()
     {
-        return array_merge(
-            parent::behaviors(),
-            [
-                'verbs' => [
-                    'class' => VerbFilter::className(),
-                    'actions' => [
-                        'delete' => ['POST'],
-                    ],
+        return [
+            'access' => [
+                'class' => \yii\filters\AccessControl::class,
+                'rules' => [
+                    ['allow' => true, 'actions' => ['index', 'view'], 'roles' => ['viewExercises']],
+                    ['allow' => true, 'actions' => ['create'], 'roles' => ['createExercise']],
+                    ['allow' => true, 'actions' => ['update'], 'roles' => ['updateExercise']],
+                    ['allow' => true, 'actions' => ['delete'], 'roles' => ['deleteExercise']],
                 ],
-            ]
-        );
+            ],
+            'verbs' => [
+                'class' => \yii\filters\VerbFilter::class,
+                'actions' => ['delete' => ['POST']],
+            ],
+        ];
     }
 
-    /**
-     * Lists all Pergunta models.
-     *
-     * @return string
-     */
     public function actionIndex()
     {
-        $dataProvider = new ActiveDataProvider([
-            'query' => Pergunta::find(),
-            /*
-            'pagination' => [
-                'pageSize' => 50
-            ],
-            'sort' => [
-                'defaultOrder' => [
-                    'id' => SORT_DESC,
-                ]
-            ],
-            */
-        ]);
-
         return $this->render('index', [
-            'dataProvider' => $dataProvider,
+            'dataProvider' => new ActiveDataProvider([
+                'query' => Pergunta::find()->with(['tema', 'respostas']),
+            ]),
         ]);
     }
 
-    /**
-     * Displays a single Pergunta model.
-     * @param int $id ID
-     * @return string
-     * @throws NotFoundHttpException if the model cannot be found
-     */
     public function actionView($id)
     {
-        return $this->render('view', [
-            'model' => $this->findModel($id),
-        ]);
+        return $this->render('view', ['model' => $this->findModel($id)]);
     }
 
-    /**
-     * Creates a new Pergunta model.
-     * If creation is successful, the browser will be redirected to the 'view' page.
-     * @return string|\yii\web\Response
-     */
     public function actionCreate()
     {
         $model = new Pergunta();
+        $answerTexts = [''];
 
-        if ($this->request->isPost) {
-            if ($model->load($this->request->post()) && $model->save()) {
+        if ($model->load(Yii::$app->request->post())) {
+            $answerTexts = Yii::$app->request->post('respostas', ['']);
+            if ($this->saveQuestionAndAnswers($model, $answerTexts)) {
                 return $this->redirect(['view', 'id' => $model->id]);
             }
-        } else {
-            $model->loadDefaultValues();
         }
 
         return $this->render('create', [
             'model' => $model,
+            'answerTexts' => $answerTexts,
         ]);
     }
 
-    /**
-     * Updates an existing Pergunta model.
-     * If update is successful, the browser will be redirected to the 'view' page.
-     * @param int $id ID
-     * @return string|\yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
     public function actionUpdate($id)
     {
         $model = $this->findModel($id);
+        $answerTexts = array_map(
+            static fn (Resposta $r) => $r->resposta,
+            $model->respostas
+        );
 
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        if ($model->load(Yii::$app->request->post())) {
+            $answerTexts = Yii::$app->request->post('respostas', []);
+            if ($this->saveQuestionAndAnswers($model, $answerTexts)) {
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
         }
 
         return $this->render('update', [
             'model' => $model,
+            'answerTexts' => $answerTexts,
         ]);
     }
 
-    /**
-     * Deletes an existing Pergunta model.
-     * If deletion is successful, the browser will be redirected to the 'index' page.
-     * @param int $id ID
-     * @return \yii\web\Response
-     * @throws NotFoundHttpException if the model cannot be found
-     */
+    private function saveQuestionAndAnswers(Pergunta $model, array $answerTexts): bool
+    {
+        $answerTexts = array_values(array_filter(
+            array_map(static fn ($value) => trim((string) $value), $answerTexts),
+            static fn ($value) => $value !== ''
+        ));
+
+        if (!$answerTexts) {
+            $model->addError('enunciado', 'Adicione pelo menos uma resposta.');
+            return false;
+        }
+
+        $transaction = Yii::$app->db->beginTransaction();
+        try {
+            if (!$model->save()) {
+                $transaction->rollBack();
+                return false;
+            }
+
+            // Atualiza respostas existentes para preservar IDs usados no histórico.
+            $existingAnswers = Resposta::find()
+                ->where(['pergunta_id' => $model->id])
+                ->orderBy(['id' => SORT_ASC])
+                ->all();
+
+            foreach ($answerTexts as $index => $text) {
+                $resposta = $existingAnswers[$index] ?? new Resposta();
+                $resposta->pergunta_id = $model->id;
+                $resposta->resposta = $text;
+                if (!$resposta->save()) {
+                    foreach ($resposta->getErrors() as $attributeErrors) {
+                        foreach ($attributeErrors as $error) {
+                            $model->addError('enunciado', $error);
+                        }
+                    }
+                    $transaction->rollBack();
+                    return false;
+                }
+            }
+
+            // Só elimina respostas excedentes que não estejam ligadas a exercícios realizados.
+            foreach (array_slice($existingAnswers, count($answerTexts)) as $obsoleteAnswer) {
+                if ($obsoleteAnswer->getExercicioRealizados()->exists()) {
+                    $model->addError('enunciado', 'Uma resposta removida está associada ao histórico de exercícios e não pode ser eliminada.');
+                    $transaction->rollBack();
+                    return false;
+                }
+                $obsoleteAnswer->delete();
+            }
+
+            $transaction->commit();
+            return true;
+        } catch (\Throwable $e) {
+            $transaction->rollBack();
+            Yii::error($e->getMessage(), __METHOD__);
+            $model->addError('enunciado', 'Não foi possível guardar a pergunta e as respostas.');
+            return false;
+        }
+    }
+
     public function actionDelete($id)
     {
         $this->findModel($id)->delete();
-
         return $this->redirect(['index']);
     }
 
-    /**
-     * Finds the Pergunta model based on its primary key value.
-     * If the model is not found, a 404 HTTP exception will be thrown.
-     * @param int $id ID
-     * @return Pergunta the loaded model
-     * @throws NotFoundHttpException if the model cannot be found
-     */
-    protected function findModel($id)
+    protected function findModel($id): Pergunta
     {
-        if (($model = Pergunta::findOne(['id' => $id])) !== null) {
+        $model = Pergunta::find()->with(['tema', 'respostas'])->where(['id' => $id])->one();
+        if ($model !== null) {
             return $model;
         }
-
-        throw new NotFoundHttpException('The requested page does not exist.');
+        throw new NotFoundHttpException('A pergunta solicitada não existe.');
     }
 }

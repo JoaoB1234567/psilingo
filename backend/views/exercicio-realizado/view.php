@@ -6,14 +6,12 @@ use yii\widgets\DetailView;
 /** @var yii\web\View $this */
 /** @var common\models\ExercicioRealizado $model */
 
-$this->title = $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Exercicio Realizados', 'url' => ['index']];
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = 'Exercícios realizados';
 \yii\web\YiiAsset::register($this);
 ?>
 <div class="exercicio-realizado-view">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+    <h2 class="record-heading"><?= Html::encode('Exercício realizado: #' . $model->id) ?></h2>
 
     <p>
         <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
@@ -30,9 +28,15 @@ $this->params['breadcrumbs'][] = $this->title;
         'model' => $model,
         'attributes' => [
             'id',
-            'resposta_id',
-            'utilizador_id',
-            'pergunta_id',
+            ['label' => 'Resposta', 'value' => $model->resposta?->resposta ?? '—'],
+            [
+                'label' => 'Utilizador',
+                'value' => static function ($model) {
+                    $profile = $model->utilizador;
+                    return $profile?->user?->username ?? $profile?->nome ?? '—';
+                },
+            ],
+            ['label' => 'Pergunta', 'value' => $model->pergunta ? sprintf('Pergunta #%d — %s', $model->pergunta->id, $model->pergunta->tema?->nome ?? 'Sem tema') : '—'],
             'data_realizacao',
             'creation_datetime',
             'update_datetime',

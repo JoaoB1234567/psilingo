@@ -6,14 +6,12 @@ use yii\widgets\DetailView;
 /** @var yii\web\View $this */
 /** @var common\models\Lingua $model */
 
-$this->title = $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Linguas', 'url' => ['index']];
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = 'Línguas';
 \yii\web\YiiAsset::register($this);
 ?>
 <div class="lingua-view">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+    <h2 class="record-heading"><?= Html::encode($model->nome) ?></h2>
 
     <p>
         <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
@@ -30,7 +28,13 @@ $this->params['breadcrumbs'][] = $this->title;
         'model' => $model,
         'attributes' => [
             'id',
-            'criado_por',
+            [
+                'label' => 'Criado por',
+                'value' => static function ($model) {
+                    $profile = $model->criadoPor;
+                    return $profile?->user?->username ?? $profile?->nome ?? '—';
+                },
+            ],
             'nome',
             'detalhes',
             'creation_datetime',

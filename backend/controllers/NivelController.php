@@ -4,6 +4,7 @@ namespace backend\controllers;
 
 use common\models\Nivel;
 use yii\data\ActiveDataProvider;
+use yii\filters\AccessControl;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 use yii\filters\VerbFilter;
@@ -18,17 +19,14 @@ class NivelController extends Controller
      */
     public function behaviors()
     {
-        return array_merge(
-            parent::behaviors(),
-            [
-                'verbs' => [
-                    'class' => VerbFilter::className(),
-                    'actions' => [
-                        'delete' => ['POST'],
-                    ],
-                ],
-            ]
-        );
+        return [
+            'access' => [
+                'class' => \yii\filters\AccessControl::class,
+                // Os níveis são apenas selecionáveis na associação nível-língua/tema.
+                // A gestão autónoma desta tabela não faz parte das permissões do gestor de cursos.
+                'rules' => [],
+            ],
+        ];
     }
 
     /**

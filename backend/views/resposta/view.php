@@ -6,14 +6,12 @@ use yii\widgets\DetailView;
 /** @var yii\web\View $this */
 /** @var common\models\Resposta $model */
 
-$this->title = $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Respostas', 'url' => ['index']];
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = 'Respostas';
 \yii\web\YiiAsset::register($this);
 ?>
 <div class="resposta-view">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+    <h2 class="record-heading"><?= Html::encode($model->resposta) ?></h2>
 
     <p>
         <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
@@ -30,7 +28,7 @@ $this->params['breadcrumbs'][] = $this->title;
         'model' => $model,
         'attributes' => [
             'id',
-            'pergunta_id',
+            ['label' => 'Pergunta', 'value' => $model->pergunta ? sprintf('Pergunta #%d — %s', $model->pergunta->id, $model->pergunta->tema?->nome ?? 'Sem tema') : '—'],
             'resposta',
             'creation_datetime',
             'update_datetime',

@@ -1,31 +1,25 @@
 <?php
 
+use common\models\Lingua;
+use common\models\Utilizador;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
 
-/** @var yii\web\View $this */
 /** @var common\models\LinguaHasUtilizador $model */
-/** @var yii\widgets\ActiveForm $form */
 ?>
-
 <div class="lingua-has-utilizador-form">
-
     <?php $form = ActiveForm::begin(); ?>
-
-    <?= $form->field($model, 'lingua_id')->textInput() ?>
-
-    <?= $form->field($model, 'utilizador_id')->textInput() ?>
-
-    <?= $form->field($model, 'data_inscricao')->textInput() ?>
-
-    <?= $form->field($model, 'creation_datetime')->textInput() ?>
-
-    <?= $form->field($model, 'update_datetime')->textInput() ?>
-
+    <?= $form->field($model, 'lingua_id')->dropDownList(
+        ArrayHelper::map(Lingua::find()->orderBy(['nome' => SORT_ASC])->all(), 'id', 'nome'),
+        ['prompt' => 'Selecione a língua']
+    ) ?>
+    <?= $form->field($model, 'utilizador_id')->dropDownList(
+        ArrayHelper::map(Utilizador::find()->orderBy(['nome' => SORT_ASC])->all(), 'id', 'nome'),
+        ['prompt' => 'Selecione o utilizador']
+    ) ?>
     <div class="form-group">
-        <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
+        <?= Html::submitButton('Guardar', ['class' => 'btn btn-success']) ?>
     </div>
-
     <?php ActiveForm::end(); ?>
-
 </div>

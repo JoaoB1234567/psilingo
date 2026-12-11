@@ -5,14 +5,11 @@ use yii\helpers\Html;
 /** @var yii\web\View $this */
 /** @var common\models\ExercicioRealizado $model */
 
-$this->title = 'Update Exercicio Realizado: ' . $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Exercicio Realizados', 'url' => ['index']];
-$this->params['breadcrumbs'][] = ['label' => $model->id, 'url' => ['view', 'id' => $model->id]];
-$this->params['breadcrumbs'][] = 'Update';
+$this->title = 'Exercícios realizados';
 ?>
 <div class="exercicio-realizado-update">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+    <h2 class="record-heading"><?= Html::encode('Editar exercício realizado: #' . $model->id) ?></h2>
 
     <?= $this->render('_form', [
         'model' => $model,

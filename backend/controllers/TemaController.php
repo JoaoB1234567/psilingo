@@ -18,17 +18,21 @@ class TemaController extends Controller
      */
     public function behaviors()
     {
-        return array_merge(
-            parent::behaviors(),
-            [
-                'verbs' => [
-                    'class' => VerbFilter::className(),
-                    'actions' => [
-                        'delete' => ['POST'],
-                    ],
+        return [
+            'access' => [
+                'class' => \yii\filters\AccessControl::class,
+                'rules' => [
+                    ['allow' => true, 'actions' => ['index', 'view'], 'roles' => ['viewThemes']],
+                    ['allow' => true, 'actions' => ['create'], 'roles' => ['createTheme']],
+                    ['allow' => true, 'actions' => ['update'], 'roles' => ['updateTheme']],
+                    ['allow' => true, 'actions' => ['delete'], 'roles' => ['deleteTheme']],
                 ],
-            ]
-        );
+            ],
+            'verbs' => [
+                'class' => \yii\filters\VerbFilter::class,
+                'actions' => ['delete' => ['POST']],
+            ],
+        ];
     }
 
     /**

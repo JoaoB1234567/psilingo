@@ -4,6 +4,8 @@ namespace common\models;
 
 use Yii;
 
+use yii\behaviors\TimestampBehavior;
+
 /**
  * This is the model class for table "nivel_has_lingua".
  *
@@ -26,6 +28,21 @@ class NivelHasLingua extends \yii\db\ActiveRecord
     public static function tableName()
     {
         return 'nivel_has_lingua';
+    }
+
+    /**
+     * Preenche os timestamps no servidor; estes campos nunca vêm do formulário.
+     */
+    public function behaviors(): array
+    {
+        return [
+            'timestamp' => [
+                'class' => TimestampBehavior::class,
+                'createdAtAttribute' => 'creation_datetime',
+                'updatedAtAttribute' => 'update_datetime',
+                'value' => static fn (): string => date('Y-m-d H:i:s'),
+            ],
+        ];
     }
 
     /**

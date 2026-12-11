@@ -9,12 +9,9 @@ use yii\grid\GridView;
 /** @var yii\web\View $this */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Lingua Has Utilizadors';
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = 'Inscrições';
 ?>
 <div class="lingua-has-utilizador-index">
-
-    <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
         <?= Html::a('Create Lingua Has Utilizador', ['create'], ['class' => 'btn btn-success']) ?>
@@ -27,8 +24,19 @@ $this->params['breadcrumbs'][] = $this->title;
             ['class' => 'yii\grid\SerialColumn'],
 
             'id',
-            'lingua_id',
-            'utilizador_id',
+            [
+                'attribute' => 'lingua_id',
+                'label' => 'Língua',
+                'value' => static fn ($model) => $model->lingua?->nome ?? '—',
+            ],
+            [
+                'attribute' => 'utilizador_id',
+                'label' => 'Utilizador',
+                'value' => static function ($model) {
+                    $profile = $model->utilizador;
+                    return $profile?->user?->username ?? $profile?->nome ?? '—';
+                },
+            ],
             'data_inscricao',
             'creation_datetime',
             //'update_datetime',

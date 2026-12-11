@@ -6,14 +6,12 @@ use yii\widgets\DetailView;
 /** @var yii\web\View $this */
 /** @var common\models\NivelHasLingua $model */
 
-$this->title = $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Nivel Has Linguas', 'url' => ['index']];
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = 'Nível–Língua';
 \yii\web\YiiAsset::register($this);
 ?>
 <div class="nivel-has-lingua-view">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+    <h2 class="record-heading"><?= Html::encode(($model->nivel?->nivel ?? '') . ' — ' . ($model->lingua?->nome ?? ('#' . $model->id))) ?></h2>
 
     <p>
         <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
@@ -30,8 +28,8 @@ $this->params['breadcrumbs'][] = $this->title;
         'model' => $model,
         'attributes' => [
             'id',
-            'nivel_id',
-            'lingua_id',
+            ['label' => 'Nível', 'value' => $model->nivel?->nivel ?? '—'],
+            ['label' => 'Língua', 'value' => $model->lingua?->nome ?? '—'],
             'creation_datetime',
             'update_datetime',
         ],

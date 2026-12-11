@@ -4,6 +4,8 @@ namespace common\models;
 
 use Yii;
 
+use yii\behaviors\TimestampBehavior;
+
 /**
  * This is the model class for table "pergunta".
  *
@@ -29,14 +31,30 @@ class Pergunta extends \yii\db\ActiveRecord
     }
 
     /**
+     * Preenche os timestamps no servidor; estes campos nunca vêm do formulário.
+     */
+    public function behaviors(): array
+    {
+        return [
+            'timestamp' => [
+                'class' => TimestampBehavior::class,
+                'createdAtAttribute' => 'creation_datetime',
+                'updatedAtAttribute' => 'update_datetime',
+                'value' => static fn (): string => date('Y-m-d H:i:s'),
+            ],
+        ];
+    }
+
+    /**
      * {@inheritdoc}
      */
     public function rules()
     {
         return [
             [['creation_datetime', 'update_datetime'], 'default', 'value' => null],
-            [['tema_id'], 'required'],
+            [['tema_id', 'enunciado'], 'required'],
             [['tema_id'], 'integer'],
+            [['enunciado'], 'string', 'max' => 255],
             [['creation_datetime', 'update_datetime'], 'safe'],
             [['tema_id'], 'exist', 'skipOnError' => true, 'targetClass' => Tema::class, 'targetAttribute' => ['tema_id' => 'id']],
         ];
@@ -49,7 +67,8 @@ class Pergunta extends \yii\db\ActiveRecord
     {
         return [
             'id' => 'ID',
-            'tema_id' => 'Tema ID',
+            'tema_id' => 'Tema',
+            'enunciado' => 'Enunciado',
             'creation_datetime' => 'Creation Datetime',
             'update_datetime' => 'Update Datetime',
         ];

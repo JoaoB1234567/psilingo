@@ -9,12 +9,9 @@ use yii\grid\GridView;
 /** @var yii\web\View $this */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Nivel Has Linguas';
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = 'Nível–Língua';
 ?>
 <div class="nivel-has-lingua-index">
-
-    <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
         <?= Html::a('Create Nivel Has Lingua', ['create'], ['class' => 'btn btn-success']) ?>
@@ -27,8 +24,16 @@ $this->params['breadcrumbs'][] = $this->title;
             ['class' => 'yii\grid\SerialColumn'],
 
             'id',
-            'nivel_id',
-            'lingua_id',
+            [
+                'attribute' => 'nivel_id',
+                'label' => 'Nível',
+                'value' => static fn ($model) => $model->nivel?->nivel ?? '—',
+            ],
+            [
+                'attribute' => 'lingua_id',
+                'label' => 'Língua',
+                'value' => static fn ($model) => $model->lingua?->nome ?? '—',
+            ],
             'creation_datetime',
             'update_datetime',
             [

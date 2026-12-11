@@ -1,31 +1,26 @@
 <?php
 
+use common\models\Lingua;
+use common\models\Nivel;
+use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 use yii\widgets\ActiveForm;
 
-/** @var yii\web\View $this */
 /** @var common\models\Tema $model */
-/** @var yii\widgets\ActiveForm $form */
 ?>
-
 <div class="tema-form">
-
     <?php $form = ActiveForm::begin(); ?>
-
-    <?= $form->field($model, 'lingua_id')->textInput() ?>
-
-    <?= $form->field($model, 'nivel_id')->textInput() ?>
-
+    <?= $form->field($model, 'lingua_id')->dropDownList(
+        ArrayHelper::map(Lingua::find()->orderBy(['nome' => SORT_ASC])->all(), 'id', 'nome'),
+        ['prompt' => 'Selecione a língua']
+    ) ?>
+    <?= $form->field($model, 'nivel_id')->dropDownList(
+        ArrayHelper::map(Nivel::find()->orderBy(['nivel' => SORT_ASC])->all(), 'id', 'nivel'),
+        ['prompt' => 'Selecione o nível']
+    ) ?>
     <?= $form->field($model, 'nome')->textInput(['maxlength' => true]) ?>
-
-    <?= $form->field($model, 'creation_datetime')->textInput() ?>
-
-    <?= $form->field($model, 'update_datetime')->textInput() ?>
-
     <div class="form-group">
-        <?= Html::submitButton('Save', ['class' => 'btn btn-success']) ?>
+        <?= Html::submitButton('Guardar', ['class' => 'btn btn-success']) ?>
     </div>
-
     <?php ActiveForm::end(); ?>
-
 </div>

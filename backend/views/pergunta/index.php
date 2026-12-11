@@ -10,14 +10,11 @@ use yii\grid\GridView;
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
 $this->title = 'Perguntas';
-$this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="pergunta-index">
 
-    <h1><?= Html::encode($this->title) ?></h1>
-
     <p>
-        <?= Html::a('Create Pergunta', ['create'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a('Criar pergunta', ['create'], ['class' => 'btn btn-success']) ?>
     </p>
 
 
@@ -27,7 +24,12 @@ $this->params['breadcrumbs'][] = $this->title;
             ['class' => 'yii\grid\SerialColumn'],
 
             'id',
-            'tema_id',
+            ['attribute' => 'enunciado', 'label' => 'Pergunta'],
+            [
+                'attribute' => 'tema_id',
+                'label' => 'Tema',
+                'value' => static fn ($model) => $model->tema?->nome ?? '—',
+            ],
             'creation_datetime',
             'update_datetime',
             [

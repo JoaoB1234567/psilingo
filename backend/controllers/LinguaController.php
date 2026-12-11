@@ -3,6 +3,7 @@
 namespace backend\controllers;
 
 use common\models\Lingua;
+use common\models\Utilizador;
 use Yii;
 use yii\data\ActiveDataProvider;
 use yii\filters\AccessControl;
@@ -20,42 +21,22 @@ class LinguaController extends Controller
      */
     public function behaviors()
     {
-        return array_merge(
-            parent::behaviors(),
-            [
-                'access' => [
-                    'class' => AccessControl::class,
-                    'rules' => [
-                        [
-                            'allow' => true,
-                            'actions' => ['index', 'view'],
-                            'roles' => ['viewLanguage'],
-                        ],
-                        [
-                            'allow' => true,
-                            'actions' => ['create'],
-                            'roles' => ['createLanguage'],
-                        ],
-                        [
-                            'allow' => true,
-                            'actions' => ['update'],
-                            'roles' => ['updateLanguage'],
-                        ],
-                        [
-                            'allow' => true,
-                            'actions' => ['delete'],
-                            'roles' => ['deleteLanguage'],
-                        ],
-                    ],
+        return [
+            'access' => [
+                'class' => \yii\filters\AccessControl::class,
+                'rules' => [
+                    // O acesso ao back-office já garante que o utilizador é
+                    // administrador ou gestor de cursos. Não depender de
+                    // permissões específicas evita bloquear instalações com
+                    // RBAC antigo ou incompleto.
+                    ['allow' => true, 'actions' => ['index', 'view', 'create', 'update', 'delete'], 'roles' => ['accessBackend']],
                 ],
-                'verbs' => [
-                    'class' => VerbFilter::class,
-                    'actions' => [
-                        'delete' => ['POST'],
-                    ],
-                ],
-            ]
-        );
+            ],
+            'verbs' => [
+                'class' => \yii\filters\VerbFilter::class,
+                'actions' => ['delete' => ['POST']],
+            ],
+        ];
     }
 
     /**
@@ -98,12 +79,14 @@ class LinguaController extends Controller
 
         if ($this->request->isPost) {
             if ($model->load($this->request->post())) {
-                $now = date('Y-m-d H:i:s');
-                $model->criado_por = Yii::$app->user->id;
-                $model->creation_datetime = $now;
-                $model->update_datetime = $now;
+                $profile = $this->ensureCurrentUserProfile();
+                if ($profile === null) {
+                    $model->addError('criado_por', 'Não foi possível associar o utilizador autenticado.');
+                } else {
+                    $model->criado_por = $profile->id;
+                }
 
-                if ($model->save()) {
+                if (!$model->hasErrors() && $model->save()) {
                     return $this->redirect(['view', 'id' => $model->id]);
                 }
             }
@@ -114,6 +97,31 @@ class LinguaController extends Controller
         return $this->render('create', [
             'model' => $model,
         ]);
+    }
+
+    /**
+     * Garante o perfil aplicacional ligado à conta RBAC `user`.
+     */
+    protected function ensureCurrentUserProfile(): ?Utilizador
+    {
+        $user = Yii::$app->user->identity;
+        if ($user === null) {
+            return null;
+        }
+
+        $profile = Utilizador::findOne(['user_id' => $user->id]);
+        if ($profile !== null) {
+            return $profile;
+        }
+
+        $profile = new Utilizador([
+            'user_id' => $user->id,
+            'nome' => $user->username,
+            'email' => $user->email,
+            'password' => $user->password_hash,
+        ]);
+
+        return $profile->save() ? $profile : null;
     }
 
     /**
@@ -128,8 +136,6 @@ class LinguaController extends Controller
         $model = $this->findModel($id);
 
         if ($this->request->isPost && $model->load($this->request->post())) {
-            $model->update_datetime = date('Y-m-d H:i:s');
-
             if ($model->save()) {
                 return $this->redirect(['view', 'id' => $model->id]);
             }

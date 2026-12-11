@@ -9,12 +9,9 @@ use yii\grid\GridView;
 /** @var yii\web\View $this */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Exercicio Realizados';
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = 'Exercícios realizados';
 ?>
 <div class="exercicio-realizado-index">
-
-    <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
         <?= Html::a('Create Exercicio Realizado', ['create'], ['class' => 'btn btn-success']) ?>
@@ -27,9 +24,26 @@ $this->params['breadcrumbs'][] = $this->title;
             ['class' => 'yii\grid\SerialColumn'],
 
             'id',
-            'resposta_id',
-            'utilizador_id',
-            'pergunta_id',
+            [
+                'attribute' => 'resposta_id',
+                'label' => 'Resposta',
+                'value' => static fn ($model) => $model->resposta?->resposta ?? '—',
+            ],
+            [
+                'attribute' => 'utilizador_id',
+                'label' => 'Utilizador',
+                'value' => static function ($model) {
+                    $profile = $model->utilizador;
+                    return $profile?->user?->username ?? $profile?->nome ?? '—';
+                },
+            ],
+            [
+                'attribute' => 'pergunta_id',
+                'label' => 'Pergunta',
+                'value' => static fn ($model) => $model->pergunta
+                    ? sprintf('Pergunta #%d — %s', $model->pergunta->id, $model->pergunta->tema?->nome ?? 'Sem tema')
+                    : '—',
+            ],
             'data_realizacao',
             //'creation_datetime',
             //'update_datetime',

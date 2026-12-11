@@ -9,12 +9,9 @@ use yii\grid\GridView;
 /** @var yii\web\View $this */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Linguas';
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = 'Línguas';
 ?>
 <div class="lingua-index">
-
-    <h1><?= Html::encode($this->title) ?></h1>
 
     <p>
         <?= Html::a('Create Lingua', ['create'], ['class' => 'btn btn-success']) ?>
@@ -27,7 +24,14 @@ $this->params['breadcrumbs'][] = $this->title;
             ['class' => 'yii\grid\SerialColumn'],
 
             'id',
-            'criado_por',
+            [
+                'attribute' => 'criado_por',
+                'label' => 'Criado por',
+                'value' => static function ($model) {
+                    $profile = $model->criadoPor;
+                    return $profile?->user?->username ?? $profile?->nome ?? '—';
+                },
+            ],
             'nome',
             'detalhes',
             'creation_datetime',

@@ -6,14 +6,12 @@ use yii\widgets\DetailView;
 /** @var yii\web\View $this */
 /** @var common\models\LinguaHasUtilizador $model */
 
-$this->title = $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Lingua Has Utilizadors', 'url' => ['index']];
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = 'Inscrições';
 \yii\web\YiiAsset::register($this);
 ?>
 <div class="lingua-has-utilizador-view">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+    <h2 class="record-heading"><?= Html::encode('Inscrição: ' . ($model->lingua?->nome ?? ('#' . $model->id))) ?></h2>
 
     <p>
         <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
@@ -30,8 +28,14 @@ $this->params['breadcrumbs'][] = $this->title;
         'model' => $model,
         'attributes' => [
             'id',
-            'lingua_id',
-            'utilizador_id',
+            ['label' => 'Língua', 'value' => $model->lingua?->nome ?? '—'],
+            [
+                'label' => 'Utilizador',
+                'value' => static function ($model) {
+                    $profile = $model->utilizador;
+                    return $profile?->user?->username ?? $profile?->nome ?? '—';
+                },
+            ],
             'data_inscricao',
             'creation_datetime',
             'update_datetime',

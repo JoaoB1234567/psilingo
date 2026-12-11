@@ -6,14 +6,12 @@ use yii\widgets\DetailView;
 /** @var yii\web\View $this */
 /** @var common\models\Tema $model */
 
-$this->title = $model->id;
-$this->params['breadcrumbs'][] = ['label' => 'Temas', 'url' => ['index']];
-$this->params['breadcrumbs'][] = $this->title;
+$this->title = 'Temas';
 \yii\web\YiiAsset::register($this);
 ?>
 <div class="tema-view">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+    <h2 class="record-heading"><?= Html::encode($model->nome) ?></h2>
 
     <p>
         <?= Html::a('Update', ['update', 'id' => $model->id], ['class' => 'btn btn-primary']) ?>
@@ -30,8 +28,8 @@ $this->params['breadcrumbs'][] = $this->title;
         'model' => $model,
         'attributes' => [
             'id',
-            'lingua_id',
-            'nivel_id',
+            ['label' => 'Língua', 'value' => $model->lingua?->nome ?? '—'],
+            ['label' => 'Nível', 'value' => $model->nivel?->nivel ?? '—'],
             'nome',
             'creation_datetime',
             'update_datetime',

@@ -11,12 +11,10 @@ use yii\grid\GridView;
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
 $this->title = 'Utilizadores';
-$this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="user-index">
 
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h1><?= Html::encode($this->title) ?></h1>
         <?= Html::a('Criar Utilizador', ['create'], ['class' => 'btn btn-success']) ?>
     </div>
 
