@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace frontend\controllers;
 
+use common\models\Lingua;
 use common\models\LoginForm;
 use frontend\models\ContactForm;
 use frontend\models\PasswordResetRequestForm;
@@ -108,7 +109,12 @@ class SiteController extends Controller
      */
     public function actionIndex(): string
     {
-        return $this->render('index');
+        return $this->render('index', [
+            'linguas' => Lingua::find()
+                ->with(['nivelHasLinguas.nivel'])
+                ->orderBy(['nome' => SORT_ASC])
+                ->all(),
+        ]);
     }
 
     /**

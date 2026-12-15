@@ -10,20 +10,29 @@ use yii\helpers\Html;
 
 $items = [
     [
-        'label' => 'Início',
+        'label' => 'Home',
         'url' => ['/site/index'],
     ],
     [
-        'label' => 'Sobre Nós',
+        'label' => 'About',
         'url' => ['/site/about'],
     ],
     [
-        'label' => 'Registar',
+        'label' => 'Contact',
+        'url' => ['/site/contact'],
+    ],
+    [
+        'label' => 'As minhas línguas',
+        'url' => ['/lingua/minhas'],
+        'visible' => !Yii::$app->user->isGuest,
+    ],
+    [
+        'label' => 'Signup',
         'url' => ['/site/signup'],
         'visible' => Yii::$app->user->isGuest,
     ],
     [
-        'label' => 'Iniciar Sessão',
+        'label' => 'Login',
         'url' => ['/site/login'],
         'visible' => Yii::$app->user->isGuest,
     ],
