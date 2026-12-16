@@ -1,6 +1,7 @@
 <?php
 
 use yii\helpers\Html;
+use yii\helpers\Url;
 
 ?>
 <nav class="main-header navbar navbar-expand navbar-white navbar-light">
@@ -14,11 +15,13 @@ use yii\helpers\Html;
     <!-- Right navbar links -->
     <ul class="navbar-nav ml-auto">
         <li class="nav-item">
-            <?= Html::a('<i class="fas fa-sign-out-alt"></i> Sair', ['/site/logout'], [
-                'data-method' => 'post',
-                'class' => 'nav-link',
-                'title' => 'Terminar Sessão',
-            ]) ?>
+            <?= Html::beginForm(Url::to(['/site/logout']), 'post', ['class' => 'm-0']) ?>
+                <?= Yii::$app->request->csrfInput() ?>
+                <?= Html::submitButton('<i class="fas fa-sign-out-alt"></i> Sair', [
+                    'class' => 'nav-link border-0 bg-transparent',
+                    'title' => 'Terminar Sessão',
+                ]) ?>
+            <?= Html::endForm() ?>
         </li>
     </ul>
 </nav>

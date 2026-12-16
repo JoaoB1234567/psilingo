@@ -36,6 +36,10 @@ $this->title = 'Inscrições';
                     return $profile?->user?->username ?? $profile?->nome ?? '—';
                 },
             ],
+            ['label' => 'Nível', 'value' => $model->nivel?->nivel ?? '—'],
+            ['label' => 'Pontuação do teste', 'value' => $model->teste_score !== null && $model->teste_total !== null ? $model->teste_score . ' / ' . $model->teste_total : '—'],
+            ['label' => 'Apto', 'value' => $model->teste_apto === null ? '—' : ($model->teste_apto ? 'Sim' : 'Não')],
+            'teste_realizado_em',
             'data_inscricao',
             'creation_datetime',
             'update_datetime',

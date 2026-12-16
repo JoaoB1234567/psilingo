@@ -113,8 +113,6 @@ class SiteController extends Controller
     {
         Yii::$app->user->logout();
 
-        return $this->redirect(
-            Yii::$app->params['frontendUrl']
-        );
+        return $this->redirect(['login']);
     }
 }
