@@ -37,6 +37,17 @@ $this->title = 'Inscrições';
                     return $profile?->user?->username ?? $profile?->nome ?? '—';
                 },
             ],
+            [
+                'attribute' => 'nivel_id',
+                'label' => 'Nível',
+                'value' => static fn ($model) => $model->nivel?->nivel ?? '—',
+            ],
+            [
+                'label' => 'Teste',
+                'value' => static fn ($model) => $model->teste_score !== null && $model->teste_total !== null
+                    ? $model->teste_score . ' / ' . $model->teste_total
+                    : '—',
+            ],
             'data_inscricao',
             'creation_datetime',
             //'update_datetime',
