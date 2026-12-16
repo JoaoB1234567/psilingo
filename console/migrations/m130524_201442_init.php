@@ -10,7 +10,6 @@ class m130524_201442_init extends Migration
     {
         $tableOptions = null;
         if ($this->db->driverName === 'mysql') {
-            // https://stackoverflow.com/questions/766809/whats-the-difference-between-utf8-general-ci-and-utf8-unicode-ci
             $tableOptions = 'CHARACTER SET utf8 COLLATE utf8_unicode_ci ENGINE=InnoDB';
         }
 
@@ -26,10 +25,32 @@ class m130524_201442_init extends Migration
             'created_at' => $this->integer()->notNull(),
             'updated_at' => $this->integer()->notNull(),
         ], $tableOptions);
+
+        $this->createTable('{{%profile}}', [
+            'user_id' => $this->primaryKey(),
+            'first_name' => $this->string(100),
+            'last_name' => $this->string(100),
+            'phone' => $this->string(20),
+            'avatar' => $this->string(255),
+            'bio' => $this->text(),
+            'updated_at' => $this->integer(),
+        ], $tableOptions);
+
+        $this->addForeignKey(
+            'fk-profile-user_id',
+            '{{%profile}}',
+            'user_id',
+            '{{%user}}',
+            'id',
+            'CASCADE',
+            'CASCADE'
+        );
     }
 
     public function safeDown(): void
     {
+        $this->dropForeignKey('fk-profile-user_id', '{{%profile}}');
+        $this->dropTable('{{%profile}}');
         $this->dropTable('{{%user}}');
     }
 }

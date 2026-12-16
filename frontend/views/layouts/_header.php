@@ -28,6 +28,11 @@ $items = [
         'visible' => Yii::$app->user->isGuest,
     ],
     [
+        'label' => 'Profile',
+        'url' => ['/profile/index'],
+        'visible' => !Yii::$app->user->isGuest,
+    ],
+    [
         'label' => 'Logout (' . Html::encode(Yii::$app->user->identity?->username) . ')',
         'url' => ['/site/logout'],
         'linkOptions' => [
@@ -39,7 +44,7 @@ $items = [
 ];
 
 ?>
-<header id="header">
+<header id="header" class="sticky-top">
     <?php NavBar::begin(
         [
             // Logótipo oficial do Psilingo carregado através da pasta web/images
@@ -48,7 +53,7 @@ $items = [
                 'style' => 'height: 80px; width: auto;'
             ]),
             'brandUrl' => Yii::$app->homeUrl,
-            'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark fixed-top']
+            'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark']
         ],
     ) ?>
     <?= Nav::widget(
@@ -58,7 +63,6 @@ $items = [
             'items' => $items,
         ],
     ) ?>
-    
 
     <?php NavBar::end() ?>
 </header>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace frontend\models;
 
+use common\models\Profile;
 use common\models\User;
 use Yii;
 use yii\base\Model;
@@ -17,7 +18,7 @@ class SignupForm extends Model
     public string $username = '';
     public string $email = '';
     public string $password = '';
-    
+
     /**
      * {@inheritdoc}
      */
@@ -64,6 +65,11 @@ class SignupForm extends Model
 
         // Se o utilizador for guardado com sucesso na base de dados
         if ($user->save()) {
+            // Criar perfil vazio associado ao novo utilizador
+            $profile = new Profile();
+            $profile->user_id = $user->id;
+            $profile->save(false);
+
             // Atribuir automaticamente o papel 'clienteAutenticado' definido no RbacController
             $auth = Yii::$app->authManager;
             $role = $auth->getRole('clienteAutenticado');
