@@ -20,42 +20,21 @@ class UserController extends Controller
      */
     public function behaviors()
     {
-        return array_merge(
-            parent::behaviors(),
-            [
-                'access' => [
-                    'class' => AccessControl::class,
-                    'rules' => [
-                        [
-                            'actions' => ['index', 'view'],
-                            'allow' => true,
-                            'roles' => ['viewUsers'],
-                        ],
-                        [
-                            'actions' => ['create'],
-                            'allow' => true,
-                            'roles' => ['createUser'],
-                        ],
-                        [
-                            'actions' => ['update'],
-                            'allow' => true,
-                            'roles' => ['updateUser'],
-                        ],
-                        [
-                            'actions' => ['delete'], // Soft Delete (altera o status)
-                            'allow' => true,
-                            'roles' => ['deleteUser'],
-                        ],
-                    ],
+        return [
+            'access' => [
+                'class' => \yii\filters\AccessControl::class,
+                'rules' => [
+                    ['allow' => true, 'actions' => ['index', 'view'], 'roles' => ['viewUsers']],
+                    ['allow' => true, 'actions' => ['create'], 'roles' => ['createUser']],
+                    ['allow' => true, 'actions' => ['update'], 'roles' => ['updateUser']],
+                    ['allow' => true, 'actions' => ['delete'], 'roles' => ['deleteUser']],
                 ],
-                'verbs' => [
-                    'class' => VerbFilter::class,
-                    'actions' => [
-                        'delete' => ['POST'],
-                    ],
-                ],
-            ]
-        );
+            ],
+            'verbs' => [
+                'class' => \yii\filters\VerbFilter::class,
+                'actions' => ['delete' => ['POST']],
+            ],
+        ];
     }
 
     /**

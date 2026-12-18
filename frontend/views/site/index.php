@@ -3,6 +3,9 @@
 declare(strict_types=1);
 
 /** @var yii\web\View $this */
+/** @var common\models\Lingua[] $linguas */
+
+use yii\helpers\Html;
 
 use yii\helpers\Html;
 use yii\helpers\Url;
@@ -57,44 +60,57 @@ SVG,
 ?>
 <div class="site-index psilingo-home ps-home-sky">
 
-    <!-- HERO -->
-    <section class="ps-hero text-center">
-        <div class="container py-5">
-            <span class="ps-badge ps-badge-accent mb-4">CEFR A1–C2</span>
-            <h1 class="ps-hero-title">Bem-vindo ao <span class="ps-gradient-text">Psilingo</span>!</h1>
-            <p class="ps-lead mx-auto">A plataforma interativa de aprendizagem de línguas feita a pensar no teu futuro académico e profissional.</p>
-            <div class="d-flex flex-column flex-sm-row justify-content-center gap-3 mt-4">
-                <a class="btn ps-btn-primary btn-lg" href="<?= Url::to(['site/signup']) ?>">Começar agora</a>
-                <a class="btn ps-btn-outline btn-lg" href="<?= Url::to(['site/about']) ?>">Saber Mais</a>
+    <section class="ps-hero py-5">
+        <div class="container py-3">
+            <div class="col-lg-8">
+                <h1 class="ps-hero-title">Aprender línguas sem complicar no <span class="ps-brand">Psilingo</span></h1>
+                <p class="ps-lead mt-3">
+                    Pratica vocabulário, gramática e compreensão de leitura por níveis (A1–C2), ao teu ritmo.
+                </p>
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <?= Html::a('Criar conta grátis', ['site/signup'], ['class' => 'btn ps-btn-primary btn-lg']) ?>
+                    <?= Html::a('Como funciona', ['site/about'], ['class' => 'btn ps-btn-outline btn-lg']) ?>
+                </div>
             </div>
         </div>
     </section>
 
-    <div class="body-content">
+    <section id="idiomas" class="container py-5">
+        <div class="mb-4">
+            <h2 class="ps-section-title mb-1">Por onde queres começar?</h2>
+            <p class="ps-section-sub mb-0">Escolhe uma língua e avança por etapas.</p>
+        </div>
 
-        <!-- IDIOMAS -->
-        <section id="idiomas" class="container pb-5">
-            <h2 class="ps-section-title text-center">Idiomas Disponíveis</h2>
-            <p class="ps-section-sub text-center mx-auto">Escolhe a língua que queres aprender e avança ao teu ritmo.</p>
-
+        <?php if ($linguas === []): ?>
+            <div class="alert alert-info">Ainda não existem línguas disponíveis.</div>
+        <?php else: ?>
             <div class="row g-4">
-                <?php foreach ($languages as $lang): ?>
-                    <div class="col-12 col-md-6 col-lg-4 d-flex">
-                        <div class="ps-card ps-lang w-100 d-flex flex-column text-center">
-                            <div class="ps-icon ps-flag mx-auto" aria-hidden="true">
-                                <?= $lang['flag'] ?>
+                <?php foreach ($linguas as $lingua): ?>
+                    <?php
+                    $niveis = array_values(array_filter(array_map(
+                        static fn ($associacao) => $associacao->nivel?->nivel,
+                        $lingua->nivelHasLinguas,
+                    )));
+                    ?>
+                    <div class="col-12 col-md-6 col-lg-4">
+                        <div class="ps-card ps-lang h-100 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+                                <h3 class="h5 mb-0"><?= Html::encode($lingua->nome) ?></h3>
+                                <?php if ($niveis !== []): ?>
+                                    <small class="text-muted text-end"><?= Html::encode(implode(' · ', $niveis)) ?></small>
+                                <?php endif; ?>
                             </div>
-                            <h3 class="h4 mt-3"><?= Html::encode($lang['name']) ?></h3>
-                            <span class="ps-badge mx-auto mb-3"><?= Html::encode($lang['level']) ?></span>
-                            <p class="ps-text"><?= Html::encode($lang['description']) ?></p>
-                            <a class="btn ps-btn-outline mt-auto" href="<?= Html::encode($lang['url']) ?>">
-                                <?= Html::encode($lang['cta']) ?> »
-                            </a>
+                            <p class="ps-text flex-grow-1">
+                                <?= Html::encode($lingua->detalhes) ?>
+                            </p>
+                            <div class="pt-2">
+                                <?= Html::a('Ver língua', ['lingua/view', 'id' => $lingua->id], ['class' => 'btn ps-btn-outline btn-sm']) ?>
+                            </div>
                         </div>
                     </div>
                 <?php endforeach; ?>
             </div>
-        </section>
+        <?php endif; ?>
+    </section>
 
-    </div>
 </div>
