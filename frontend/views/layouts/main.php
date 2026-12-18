@@ -10,6 +10,7 @@ use yii\bootstrap5\Breadcrumbs;
 use yii\helpers\Html;
 
 $this->render('_head');
+
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
